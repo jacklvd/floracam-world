@@ -23,6 +23,6 @@ export class Find extends Model {
   get status(): "edible" | "caution" | "unconfirmed" {
     if (this.state === "verified_edible") return "edible";
     if (this.state === "verified_toxic") return "caution";
-    return "unconfirmed"; // unverified | low_confidence
+    return "unconfirmed"; // not_edible | unverified | low_confidence — nothing to eat, nothing dangerous
   }
 }

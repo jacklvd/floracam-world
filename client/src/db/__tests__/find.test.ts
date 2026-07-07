@@ -56,6 +56,7 @@ describe("Find snapshot", () => {
     const buckets: Record<string, Find["status"]> = {
       verified_edible: "edible",
       verified_toxic: "caution",
+      not_edible: "unconfirmed",
       unverified: "unconfirmed",
       low_confidence: "unconfirmed",
     };

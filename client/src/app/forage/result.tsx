@@ -35,8 +35,8 @@ async function saveFind(result: ForageResultType, photo?: string) {
 }
 
 // Forage Result — ports ForageResultView + ForageLowConfidenceView. Uploads the
-// captured photo to the backend and renders one of the four safety-first states
-// (verified_edible / verified_toxic / unverified / low_confidence). Edibility is
+// captured photo to the backend and renders one of the five safety-first states
+// (verified_edible / verified_toxic / not_edible / unverified / low_confidence). Edibility is
 // never inferred client-side — it comes from the server's curated dataset.
 export default function ForageResult() {
   const insets = useSafeAreaInsets();

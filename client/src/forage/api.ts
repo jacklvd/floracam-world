@@ -6,9 +6,16 @@
 //
 import { API_BASE } from "@/lib/config";
 
-// Mirrors server/forage/identify.py ForageResult. Four mutually exclusive states;
+// Mirrors server/forage/identify.py ForageResult. Five mutually exclusive states;
 // below the confidence threshold the name is suppressed (low_confidence).
-export type ForageState = "verified_edible" | "verified_toxic" | "unverified" | "low_confidence";
+// not_edible (NE) = recognized, but neither food nor toxic — distinct from unverified
+// (= not in our data at all).
+export type ForageState =
+  | "verified_edible"
+  | "verified_toxic"
+  | "not_edible"
+  | "unverified"
+  | "low_confidence";
 
 export type ForageFacts = {
   edible_part?: string;
