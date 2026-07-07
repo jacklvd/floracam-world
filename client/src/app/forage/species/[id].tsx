@@ -18,6 +18,7 @@ import {
 const STATUS_CHIP: Record<ForageState, { text: string; bg: ColorToken; fg: ColorToken }> = {
   verified_edible: { text: "Edible", bg: "mintBg", fg: "leafText" },
   verified_toxic: { text: "Do not eat", bg: "blushBg", fg: "rust" },
+  not_edible: { text: "Not edible", bg: "stoneBg", fg: "secondary" },
   unverified: { text: "Unverified", bg: "stoneBg", fg: "secondary" },
   low_confidence: { text: "Low confidence", bg: "blushBg", fg: "rust" },
 };

@@ -21,6 +21,7 @@ export function ForageResultView({ result, photo }: { result: ForageResult; phot
       <Photo uri={photo} />
       {result.state === "low_confidence" ? <LowConfidenceBody result={result} pct={pct} /> : null}
       {result.state === "verified_toxic" ? <ToxicBody result={result} /> : null}
+      {result.state === "not_edible" ? <NotEdibleBody result={result} pct={pct} /> : null}
       {result.state === "unverified" ? <UnverifiedBody result={result} pct={pct} /> : null}
       {result.state === "verified_edible" ? <EdibleBody result={result} pct={pct} /> : null}
     </>
@@ -103,6 +104,30 @@ function UnverifiedBody({ result, pct }: { result: ForageResult; pct: number }) 
           {result.message ?? "Not in our verified database yet, so we can't show foraging info."}
         </Text>
       </View>
+    </>
+  );
+}
+
+// NE: recognized wild plant, neither food nor toxic. Neutral tone on purpose —
+// never the mint "edible" palette, never the blush "danger" palette.
+function NotEdibleBody({ result, pct }: { result: ForageResult; pct: number }) {
+  return (
+    <>
+      <NameBlock name={result.name} scientific={result.scientific_name}>
+        <View className="flex-row flex-wrap gap-2">
+          <Chip text={`Confidence ${pct}%`} bg="stoneBg" fg="secondary" />
+          <Chip text="Not edible" bg="stoneBg" fg="secondary" />
+        </View>
+      </NameBlock>
+      <View className="flex-row items-start gap-2 rounded-[16px] bg-surface p-3.5">
+        <Ionicons name="leaf-outline" size={18} color={tokens.secondary} />
+        <Text className="flex-1 font-body text-[13px] text-secondary">
+          {result.message ?? "A recognized wild plant, but not a foraging food."}
+        </Text>
+      </View>
+      {result.safety_caveat ? (
+        <Text className="font-body text-[13px] text-secondary">{result.safety_caveat}</Text>
+      ) : null}
     </>
   );
 }

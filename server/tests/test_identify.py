@@ -35,6 +35,16 @@ def test_verified_toxic():
     assert "do not eat" in (r.message or "").lower()
 
 
+def test_not_edible():
+    # Sword fern is in the not_edible (NE) table: recognized, neither food nor toxic.
+    r = run(Candidate("Western sword fern", "Polystichum munitum", 0.90))
+    assert r.state == "not_edible", r.state
+    assert r.name == "Western sword fern"
+    assert r.edibility is None  # NE must never carry an edibility value
+    assert r.warning is None
+    assert r.message
+
+
 def test_unverified():
     # Trillium is a real PNW plant but deliberately not in the curated dataset.
     r = run(Candidate("Western trillium", "Trillium ovatum", 0.90))

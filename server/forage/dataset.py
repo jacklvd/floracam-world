@@ -19,7 +19,7 @@ def _norm(s: str | None) -> str:
 @dataclass
 class Match:
     entry: dict
-    table: str  # "species" | "toxic_reference"
+    table: str  # "species" | "toxic_reference" | "not_edible"
 
 
 class Dataset:
@@ -27,9 +27,15 @@ class Dataset:
         self.meta = raw.get("meta", {})
         self.species = raw.get("species", [])
         self.toxic_reference = raw.get("toxic_reference", [])
+        # not_edible (NE): recognized plants that are neither food nor toxic.
+        self.not_edible = raw.get("not_edible", [])
         self._index: dict[str, Match] = {}
         # toxic_reference first so a name shared with an edible resolves to the warning.
-        for table, entries in (("toxic_reference", self.toxic_reference), ("species", self.species)):
+        for table, entries in (
+            ("toxic_reference", self.toxic_reference),
+            ("species", self.species),
+            ("not_edible", self.not_edible),
+        ):
             for e in entries:
                 for key in self._name_keys(e):
                     self._index.setdefault(key, Match(e, table))

@@ -1,7 +1,7 @@
 """identify_wild_plant -- the Forage ADK tool.
 
 Safety contract, enforced by the type system: this tool has NO "safe to eat" output.
-Gemini identifies; the curated dataset authorizes what we say. Four mutually exclusive
+Gemini identifies; the curated dataset authorizes what we say. Five mutually exclusive
 result states; below the confidence threshold the species name is suppressed.
 """
 from __future__ import annotations
@@ -28,13 +28,17 @@ SERVICE_UNAVAILABLE_NOTE = (
     "The plant ID service is temporarily unavailable. We could not verify this plant right now, "
     "so we’re showing a safe low-confidence fallback instead."
 )
+NOT_EDIBLE_NOTE = (
+    "This is a recognized wild plant, but it isn’t a foraging food — so there’s no edibility "
+    "information to show. It isn’t known to be toxic either; it’s simply not something you’d eat."
+)
 
 _FACT_FIELDS = ("edible_part", "preparation", "season", "habitat", "range")
 
 
 @dataclass
 class ForageResult:
-    state: str                      # verified_edible | verified_toxic | unverified | low_confidence
+    state: str                      # verified_edible | verified_toxic | not_edible | unverified | low_confidence
     confidence: float
     name: str | None = None         # suppressed (None) below threshold
     scientific_name: str | None = None
@@ -96,6 +100,19 @@ def identify_wild_plant(image, vision: VisionBackend, dataset: Dataset | None = 
             scientific_name=entry.get("scientific_name"),
             warning=entry.get("why_dangerous"),
             message="Do not eat. This is a known toxic plant in our verified database.",
+            sources=entry.get("source", []),
+        )
+
+    # NE: recognized, but neither food nor toxic — carry the "what it is" note + where it grows.
+    if match.table == "not_edible":
+        return ForageResult(
+            "not_edible",
+            top.confidence,
+            name=entry.get("common_name"),
+            scientific_name=entry.get("scientific_name"),
+            facts={k: entry[k] for k in ("habitat", "range") if entry.get(k)} or None,
+            safety_caveat=entry.get("note"),
+            message=NOT_EDIBLE_NOTE,
             sources=entry.get("source", []),
         )
 

@@ -1,12 +1,19 @@
 {
   "meta": {
     "name": "Cascadia Wild-Edible Plant ID Dataset",
-    "version": "0.2.0",
+    "version": "0.4.0",
     "bioregion": "Pacific Northwest / Cascadia — Washington, Oregon, Idaho, southern British Columbia",
     "purpose": "Grounding data for an educational plant-ID feature.",
     "disclaimer": "EDUCATIONAL FIELD-ID AID ONLY. This data must never be used to tell a user a wild plant is safe to eat. The eat/don't-eat decision always stays with the user and a qualified field guide. Below a confidence threshold, suppress the species name entirely.",
-    "edibility_values": ["edible", "edible-with-prep", "caution"],
-    "severity_values": ["toxic", "deadly"],
+    "edibility_values": [
+      "edible",
+      "edible-with-prep",
+      "caution"
+    ],
+    "severity_values": [
+      "toxic",
+      "deadly"
+    ],
     "safety_notes": [
       "Lethal-dose numbers are deliberately qualitative ('a small amount can be fatal'); specific thresholds in the literature are low/moderate confidence.",
       "Do not conflate the two hemlocks: Conium (poison hemlock) = hairless purple-blotched stem, paralysis; Cicuta (water hemlock) = chambered yellow-oily root, seizures. Purple stem mottling belongs to Conium, NOT Cicuta.",
@@ -18,18 +25,32 @@
       "Carrot-family (Apiaceae) caution: watercress and cow parsnip share habitat with deadly water hemlock and poison hemlock. Never present any wild umbel-flowered carrot-family plant as edible without expert hands-on confirmation.",
       "Cattail vs yellow flag iris: the toxic iris rhizome is exactly the part most likely mistaken for the edible cattail rhizome — never ID cattail by leaves alone and never taste-test to ID.",
       "Several species are kept as edibility 'caution' because preparation or a deadly lookalike makes casual foraging unsafe (camas, cattail, wapato, soapberry, kinnikinnick, sheep sorrel, redwood sorrel, cow parsnip, Cascade Oregon grape).",
-      "Excluded: 'youth-on-age' (Tolmiea menziesii) was dropped from the edible set — its only food record is a single bitter tribal account; not a credibly documented edible."
+      "Excluded: 'youth-on-age' (Tolmiea menziesii) was dropped from the edible set — its only food record is a single bitter tribal account; not a credibly documented edible.",
+      "Yew looks like a berry: Pacific yew (Taxus brevifolia) bears a single hard seed in a fleshy red aril and NO woody cone. The red flesh is harmless but the seed and all foliage are cardiotoxic (taxine) and can be fatal — never harvest 'conifer tips' or the seed from a yew.",
+      "Conifer-tip rule: spruce, fir, Douglas-fir, and the western hemlock TREE have edible spring tips; yew does NOT. Edible conifers bear woody cones — yew bears a red aril. And the western hemlock TREE (Tsuga) is unrelated to the deadly poison/water hemlocks (Conium/Cicuta), which are soft herbs with lacy leaves and white flower umbels, not needled trees.",
+      "Nodding onion vs death camas repeats the camas rule: only a strong onion smell when crushed confirms a wild onion; death camas has no onion smell and is deadly. No onion odor → do not eat.",
+      "Rosette warning: first-year burdock and curly dock rosettes can be mistaken for TOXIC foxglove (Digitalis) rosettes. Check leaf undersides and stalks, and never dig a rosette you can't positively ID.",
+      "Poison oak ('leaves of three') and invasive spurge laurel/daphne, English holly, and English ivy are common near PNW trails and towns — teach them as things to avoid touching or eating, not just to identify.",
+      "Bracken fiddleheads and western wild ginger are marked 'caution' for chronic toxicity, not an acute lookalike: bracken contains the carcinogen ptaquiloside, and wild ginger contains carcinogenic aristolochic acid (FDA/Health Canada advise against eating it). Recognizing them is useful; eating them is discouraged.",
+      "The 'not_edible' (NE) table is for plants that are known but simply not food (e.g. sword fern, oceanspray, red alder) and are not toxic either. NE means 'don't eat this, but it won't hurt you' — it must never be read as an edibility endorsement, and it is distinct from 'unverified' (not in our data at all)."
     ],
     "sources_general": [
       "Pojar & MacKinnon, Plants of the Pacific Northwest Coast",
       "Burke Herbarium Image Collection (University of Washington)",
       "USDA Forest Service FEIS / USDA PLANTS",
       "WSU & OSU Extension; Washington Native Plant Society (WNPS)",
-      "WSU, Selected Poisonous Plants of the Pacific Northwest: https://wpcdn.web.wsu.edu/extension/uploads/sites/54/2019/05/SelectedPoisonousPlantsOfThePacificNW_Kerr-PoisonousPlants1007-2005.pdf"
+      "WSU, Selected Poisonous Plants of the Pacific Northwest: https://wpcdn.web.wsu.edu/extension/uploads/sites/54/2019/05/SelectedPoisonousPlantsOfThePacificNW_Kerr-PoisonousPlants1007-2005.pdf",
+      "Plants For A Future (PFAF) edibility database (cross-reference, not sole authority): https://pfaf.org",
+      "Washington State Noxious Weed Control Board (invasive toxic plants): https://www.nwcb.wa.gov/weeds",
+      "PNW Flowers / Wildflowers of the Pacific Northwest: https://www.pnwflowers.com"
     ],
-    "verification_note": "Several WSU/OSU pages block automated fetch (HTTP 403); those facts were cross-corroborated via Burke, USDA/FEIS, WNPS, NPS, CDC, NCBI/PMC, Cornell. A human should open the WSU/OSU/BLM source pages directly to confirm exact wording before this data is relied on in production."
+    "verification_note": "v0.3.0 additions were compiled from standard PNW references (Burke Herbarium, USDA FEIS/PLANTS, Pojar & MacKinnon, WA/OR noxious-weed boards, PFAF) and web-cross-checked; the highest-risk entries (Pacific yew, monkshood, spurge laurel, poison oak, rhododendron, nodding onion vs death camas) were individually verified against primary/clinical sources. As with v0.2, several WSU/OSU pages block automated fetch (HTTP 403) and a qualified human should open the cited source pages to confirm exact wording before this data is relied on in production.",
+    "categories": {
+      "species": "documented wild edibles (edibility: edible | edible-with-prep | caution)",
+      "toxic_reference": "toxic/deadly plants and lookalikes to avoid",
+      "not_edible": "recognized wild plants that are neither food nor toxic (NE) — no edibility to report"
+    }
   },
-
   "species": [
     {
       "id": "salmonberry",
@@ -42,9 +63,15 @@
       "habitat": "Moist coastal forests, streambanks, seeps, wetland edges; dense thickets; wet shade.",
       "range": "Strong on the wet westside (W. WA, W. OR, coastal/S. BC). Uncommon/local in Idaho (edge of range).",
       "toxic_lookalikes": [],
-      "benign_lookalikes": ["Thimbleberry (Rubus parviflorus) — edible", "Red raspberry — edible"],
+      "benign_lookalikes": [
+        "Thimbleberry (Rubus parviflorus) — edible",
+        "Red raspberry — edible"
+      ],
       "safety_caveat": "No deadly lookalike — orange raspberry-form berry with magenta flowers and 3 leaflets is nearly unique. Avoid sprayed/roadside plants. Flavor varies plant-to-plant; that is normal, not toxicity.",
-      "source": ["https://pnwplants.wsu.edu/PlantDisplay.aspx?PlantID=280", "https://www.fs.usda.gov/wildflowers/plant-of-the-week/rubus_spectabilis.shtml"]
+      "source": [
+        "https://pnwplants.wsu.edu/PlantDisplay.aspx?PlantID=280",
+        "https://www.fs.usda.gov/wildflowers/plant-of-the-week/rubus_spectabilis.shtml"
+      ]
     },
     {
       "id": "red_huckleberry",
@@ -73,7 +100,10 @@
         }
       ],
       "safety_caveat": "Safe-ID rule: red huckleberries hang SINGLY from a woody, green angular-stemmed shrub with small simple leaves. Berries in an upright cluster on a herbaceous plant = baneberry — do not eat.",
-      "source": ["https://research.fs.usda.gov/feis/species-reviews/vacpar", "https://www.wnps.org/native-plant-directory/346:vaccinium-parvifolium"]
+      "source": [
+        "https://research.fs.usda.gov/feis/species-reviews/vacpar",
+        "https://www.wnps.org/native-plant-directory/346:vaccinium-parvifolium"
+      ]
     },
     {
       "id": "salal",
@@ -95,13 +125,18 @@
         }
       ],
       "safety_caveat": "No close deadly lookalike in Cascadia. Confirm a woody evergreen leathery-leaved shrub with a hairy berry on a hairy stalk to rule out a smooth-skinned nightshade.",
-      "source": ["https://www.uwb.edu/wetland/plants/gaultheria-shallon", "https://thewholeu.uw.edu/2025/07/22/edible-berries-of-the-pacific-northwest/"]
+      "source": [
+        "https://www.uwb.edu/wetland/plants/gaultheria-shallon",
+        "https://thewholeu.uw.edu/2025/07/22/edible-berries-of-the-pacific-northwest/"
+      ]
     },
     {
       "id": "tall_oregon_grape",
       "common_name": "Tall Oregon grape",
       "scientific_name": "Berberis aquifolium",
-      "synonyms": ["Mahonia aquifolium"],
+      "synonyms": [
+        "Mahonia aquifolium"
+      ],
       "edibility": "edible",
       "edible_part": "Ripe dusty blue-black berries in grape-like clusters. (Yellow roots/inner bark are berberine-rich — medicinal, NOT food.)",
       "preparation": "Berries raw OK but intensely sour/seedy — usually cooked into jelly/syrup or mixed with sweeter berries (traditionally salal). Roots are not a food (GI upset; contraindicated in pregnancy and with some medications).",
@@ -125,7 +160,11 @@
         }
       ],
       "safety_caveat": "One rule separates Oregon grape from all toxic dark berries: it is a woody shrub with stiff glossy spine-toothed HOLLY-LIKE compound leaves and dusty-blue berries in grape-like clusters. Do not confuse culinary berry use with the medicinal berberine root.",
-      "source": ["https://extension.wsu.edu/wrlp/forestfarming/crops/oregongrape/", "https://www.nps.gov/articles/000/oregon-grape.htm", "https://horticulture.oregonstate.edu/weed/bittersweet-nightshade"]
+      "source": [
+        "https://extension.wsu.edu/wrlp/forestfarming/crops/oregongrape/",
+        "https://www.nps.gov/articles/000/oregon-grape.htm",
+        "https://horticulture.oregonstate.edu/weed/bittersweet-nightshade"
+      ]
     },
     {
       "id": "thimbleberry",
@@ -138,9 +177,15 @@
       "habitat": "Forest openings/edges, thickets, meadows, clearings, riparian; sea level to subalpine; tolerates more sun and drier sites than salmonberry.",
       "range": "Widespread and common in all four areas — both sides of the Cascades, throughout OR, common in ID (esp. northern/mountain forests), and BC.",
       "toxic_lookalikes": [],
-      "benign_lookalikes": ["Red raspberry — edible", "Salmonberry — edible"],
+      "benign_lookalikes": [
+        "Red raspberry — edible",
+        "Salmonberry — edible"
+      ],
       "safety_caveat": "Arguably the safest in this set. Diagnostic: THORNLESS stems (unique among PNW Rubus) plus large soft fuzzy maple-shaped (5-lobed palmate) leaves. Teach thornless + maple-leaf + hollow-red-cap fruit together so beginners don't over-trust 'fuzzy maple leaf' alone.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rubus+parviflorus", "https://www.fs.usda.gov/wildflowers/plant-of-the-week/rubus_parviflorus.shtml"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rubus+parviflorus",
+        "https://www.fs.usda.gov/wildflowers/plant-of-the-week/rubus_parviflorus.shtml"
+      ]
     },
     {
       "id": "red_elderberry",
@@ -170,13 +215,20 @@
         }
       ],
       "safety_caveat": "NEVER raw. Gate on ripe + cooked + seeds removed. All vegetative parts and unripe berries are poisonous; treat anyone digging roots or using stems as a poisoning risk.",
-      "source": ["https://www.wnps.org/native-plant-directory/8-sambucus-racemosa", "https://extension.oregonstate.edu/catalog/em-9446-play-it-safe-when-preserving-elderberries", "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/fs_sara2.pdf"]
+      "source": [
+        "https://www.wnps.org/native-plant-directory/8-sambucus-racemosa",
+        "https://extension.oregonstate.edu/catalog/em-9446-play-it-safe-when-preserving-elderberries",
+        "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/fs_sara2.pdf"
+      ]
     },
     {
       "id": "blue_elderberry",
       "common_name": "Blue elderberry",
       "scientific_name": "Sambucus cerulea",
-      "synonyms": ["Sambucus nigra ssp. cerulea", "Sambucus caerulea"],
+      "synonyms": [
+        "Sambucus nigra ssp. cerulea",
+        "Sambucus caerulea"
+      ],
       "edibility": "caution",
       "edible_part": "RIPE cooked berries (blue with powdery white bloom); flowers (elderflower). NOT raw berries, NOT stems/leaves/bark/roots, NOT unripe (green/red-stage) berries.",
       "preparation": "Cook ripe berries (jam, syrup, pie, wine). Strip berries off stems — never press leaves/stems into juice. High-acid fruit; cans with standard high-acid recipes (OSU). The more palatable / less-contentious of the two PNW species, but the cook-before-eating rule still applies.",
@@ -201,7 +253,11 @@
         }
       ],
       "safety_caveat": "Cook ripe berries; never eat raw stems/leaves/unripe berries; never press leaves/stems into juice. Use flowers only, not green stems.",
-      "source": ["https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/cs_sanic5.pdf", "https://extension.oregonstate.edu/catalog/em-9446-play-it-safe-when-preserving-elderberries", "https://www.cdc.gov/mmwr/preview/mmwrhtml/00000311.htm"]
+      "source": [
+        "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/cs_sanic5.pdf",
+        "https://extension.oregonstate.edu/catalog/em-9446-play-it-safe-when-preserving-elderberries",
+        "https://www.cdc.gov/mmwr/preview/mmwrhtml/00000311.htm"
+      ]
     },
     {
       "id": "stinging_nettle",
@@ -214,15 +270,24 @@
       "habitat": "Moist rich soils — shady lowlands, streambanks, riparian thickets, ditches, disturbed ground, forest edges; sea level to subalpine; dense rhizomatous colonies.",
       "range": "Widespread both sides of the Cascades and throughout OR, ID, S. BC.",
       "toxic_lookalikes": [],
-      "benign_lookalikes": ["Dead-nettles (Lamium spp.) — don't sting", "Hedge-nettles/mints (Stachys) — square stems, don't sting, showy lipped flowers"],
+      "benign_lookalikes": [
+        "Dead-nettles (Lamium spp.) — don't sting",
+        "Hedge-nettles/mints (Stachys) — square stems, don't sting, showy lipped flowers"
+      ],
       "safety_caveat": "No deadly lookalikes — the sting is a near-foolproof self-ID. Always cook/dry; gloves; young pre-flower growth only; avoid roadside/sprayed plants (bioaccumulates). People on blood thinners/BP/diuretic meds should consult a clinician.",
-      "source": ["https://extension.oregonstate.edu/catalog/em-9373-wild-edibles-stinging-nettle", "https://hortsense.cahnrs.wsu.edu/fact-sheet/weeds-stinging-nettle-urtica-dioica/", "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Urtica+dioica"]
+      "source": [
+        "https://extension.oregonstate.edu/catalog/em-9373-wild-edibles-stinging-nettle",
+        "https://hortsense.cahnrs.wsu.edu/fact-sheet/weeds-stinging-nettle-urtica-dioica/",
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Urtica+dioica"
+      ]
     },
     {
       "id": "miners_lettuce",
       "common_name": "Miner's lettuce",
       "scientific_name": "Claytonia perfoliata",
-      "synonyms": ["Montia perfoliata"],
+      "synonyms": [
+        "Montia perfoliata"
+      ],
       "edibility": "edible",
       "edible_part": "Entire above-ground plant — leaves (including the perfoliate disk leaf), stems, flowers.",
       "preparation": "Edible raw (salads); can be lightly steamed. No cooking needed for safety.",
@@ -231,7 +296,10 @@
       "range": "Native and common throughout Cascadia, both sides of the Cascades; BC south through OR to CA, east to ID/Rockies.",
       "toxic_lookalikes": [],
       "safety_caveat": "No relevant toxic lookalike in Cascadia — the mature PERFOLIATE disk leaf (round cup-like leaf with the flower stalk emerging through its center) is essentially unique. Don't ID from the juvenile linear-leaf rosette; wait for the perfoliate leaf + central flower stalk. Contains soluble oxalates (usually low, can accumulate in N-rich/fertilized soils) — eat in moderation; people with kidney stones/disease should limit; wash well and avoid runoff/roadside sites.",
-      "source": ["https://www.fs.usda.gov/database/feis/plants/forb/claper/all.html", "https://burkeherbarium.org/imagecollection/browse.php?Genus=Claytonia"]
+      "source": [
+        "https://www.fs.usda.gov/database/feis/plants/forb/claper/all.html",
+        "https://burkeherbarium.org/imagecollection/browse.php?Genus=Claytonia"
+      ]
     },
     {
       "id": "trailing_blackberry",
@@ -250,7 +318,11 @@
         "Black raspberry (Rubus leucodermis) — edible; glaucous whitish-blue canes, hollow-cored fruit"
       ],
       "safety_caveat": "Native-vs-invasive is an ecology/quality question, not safety — all are edible. No aggregate-drupelet (raspberry/blackberry-form) fruit in North America is dangerously poisonous. Avoid roadside/sprayed plants (invasives are often sprayed); watch fine thorns. Fruitless plants are normal (males don't fruit).",
-      "source": ["https://depts.washington.edu/propplnt/Plants/RUUR.htm", "https://landscapeplants.oregonstate.edu/plants/rubus-ursinus", "https://www.nwcb.wa.gov/images/weeds/Rubu_armeniacus.pdf"]
+      "source": [
+        "https://depts.washington.edu/propplnt/Plants/RUUR.htm",
+        "https://landscapeplants.oregonstate.edu/plants/rubus-ursinus",
+        "https://www.nwcb.wa.gov/images/weeds/Rubu_armeniacus.pdf"
+      ]
     },
     {
       "id": "evergreen_huckleberry",
@@ -263,18 +335,38 @@
       "habitat": "Low-elevation conifer forest, edges, dunes, coastal salt-spray; evergreen leathery-leaved shrub 0.5–3 m.",
       "range": "W. WA, W. OR (Coast Range), coastal S. BC. Idaho: ABSENT (high confidence) — a reported ID 'evergreen huckleberry' is a misID.",
       "toxic_lookalikes": [
-        {"common_name": "Red baneberry", "scientific_name": "Actaea rubra", "severity": "deadly", "why_confused": "Glossy clustered forest berries (red OR white).", "how_to_tell_apart": "Baneberry is a soft herb with large compound toothed leaves and berries in one upright raceme, each with a dark eye; this is a woody evergreen shrub with racemose berries and no eye."},
-        {"common_name": "Black twinberry", "scientific_name": "Lonicera involucrata", "severity": "toxic", "why_confused": "Shiny black forest berries.", "how_to_tell_apart": "Twinberry has OPPOSITE leaves and black berries in pairs cradled by reddish-purple bracts; huckleberry leaves alternate."}
+        {
+          "common_name": "Red baneberry",
+          "scientific_name": "Actaea rubra",
+          "severity": "deadly",
+          "why_confused": "Glossy clustered forest berries (red OR white).",
+          "how_to_tell_apart": "Baneberry is a soft herb with large compound toothed leaves and berries in one upright raceme, each with a dark eye; this is a woody evergreen shrub with racemose berries and no eye."
+        },
+        {
+          "common_name": "Black twinberry",
+          "scientific_name": "Lonicera involucrata",
+          "severity": "toxic",
+          "why_confused": "Shiny black forest berries.",
+          "how_to_tell_apart": "Twinberry has OPPOSITE leaves and black berries in pairs cradled by reddish-purple bracts; huckleberry leaves alternate."
+        }
       ],
-      "benign_lookalikes": ["Salal — edible", "Other Vaccinium — edible"],
+      "benign_lookalikes": [
+        "Salal — edible",
+        "Other Vaccinium — edible"
+      ],
       "safety_caveat": "Deadly baneberry shares this understory; ID by growth form (woody evergreen shrub), never by berry color. Only PNW Vaccinium with leathery evergreen leaves + racemose flowers.",
-      "source": ["https://research.fs.usda.gov/feis/species-reviews/vacova", "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Vaccinium+ovatum"]
+      "source": [
+        "https://research.fs.usda.gov/feis/species-reviews/vacova",
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Vaccinium+ovatum"
+      ]
     },
     {
       "id": "black_huckleberry",
       "common_name": "Black / mountain huckleberry",
       "scientific_name": "Vaccinium membranaceum",
-      "synonyms": ["Vaccinium globulare"],
+      "synonyms": [
+        "Vaccinium globulare"
+      ],
       "edibility": "edible",
       "edible_part": "Ripe dark purple/black berry (7–9 mm), non-glaucous/shiny, borne SINGLY in leaf axils.",
       "preparation": "Raw OK; jams/syrups; traditionally dried into cakes.",
@@ -282,17 +374,31 @@
       "habitat": "Dry-to-moist conifer forest, openings, avalanche chutes; mid/high elevation (most abundant ~4,000–6,000 ft); deciduous shrub with shredding gray bark.",
       "range": "WA (both sides), OR Cascades, ID (HIGH — Idaho state fruit), S. BC.",
       "toxic_lookalikes": [
-        {"common_name": "Red baneberry", "scientific_name": "Actaea rubra", "severity": "deadly", "why_confused": "Shares moist forest; berries red OR white.", "how_to_tell_apart": "Huckleberry has woody shredding-bark stems and single axillary dark non-glaucous berries with no eye; baneberry is a soft herb with compound toothed leaves and a raceme of dark-eyed berries."}
+        {
+          "common_name": "Red baneberry",
+          "scientific_name": "Actaea rubra",
+          "severity": "deadly",
+          "why_confused": "Shares moist forest; berries red OR white.",
+          "how_to_tell_apart": "Huckleberry has woody shredding-bark stems and single axillary dark non-glaucous berries with no eye; baneberry is a soft herb with compound toothed leaves and a raceme of dark-eyed berries."
+        }
       ],
-      "benign_lookalikes": ["Other blue Vacciniums (glaucous bloom)", "Red huckleberry"],
+      "benign_lookalikes": [
+        "Other blue Vacciniums (glaucous bloom)",
+        "Red huckleberry"
+      ],
       "safety_caveat": "Reject any berries in a cluster/raceme on a soft non-woody stem, any berry with a black eye, or any red/white glossy berries (baneberry).",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Vaccinium+membranaceum", "https://idfg.idaho.gov/species/taxa/56452"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Vaccinium+membranaceum",
+        "https://idfg.idaho.gov/species/taxa/56452"
+      ]
     },
     {
       "id": "oval_leaf_blueberry",
       "common_name": "Oval-leaf blueberry",
       "scientific_name": "Vaccinium ovalifolium",
-      "synonyms": ["Vaccinium alaskaense (treated as part of a hybridizing complex)"],
+      "synonyms": [
+        "Vaccinium alaskaense (treated as part of a hybridizing complex)"
+      ],
       "edibility": "edible",
       "edible_part": "Ripe bluish/purplish-black berry with whitish bloom, solitary in leaf axils; crown-shaped calyx scar.",
       "preparation": "Raw commonly acceptable (tart); also cooked/dried.",
@@ -300,17 +406,31 @@
       "habitat": "Cool moist conifer forest, bog/meadow edges; acidic soil; submontane to subalpine; strongly ANGLED twigs.",
       "range": "WA (both sides + Olympics), OR Cascades, S. BC. Idaho: panhandle, MODERATE confidence (peripheral).",
       "toxic_lookalikes": [
-        {"common_name": "Red baneberry", "scientific_name": "Actaea rubra", "severity": "deadly", "why_confused": "Shared moist shaded forest.", "how_to_tell_apart": "Woody shrub with small simple ENTIRE oval leaves + solitary blue-black berry with crown calyx scar, vs herb with compound toothed leaves + erect raceme of red/dark-eyed berries."}
+        {
+          "common_name": "Red baneberry",
+          "scientific_name": "Actaea rubra",
+          "severity": "deadly",
+          "why_confused": "Shared moist shaded forest.",
+          "how_to_tell_apart": "Woody shrub with small simple ENTIRE oval leaves + solitary blue-black berry with crown calyx scar, vs herb with compound toothed leaves + erect raceme of red/dark-eyed berries."
+        }
       ],
-      "benign_lookalikes": ["V. alaskaense", "V. membranaceum (toothed leaves)"],
+      "benign_lookalikes": [
+        "V. alaskaense",
+        "V. membranaceum (toothed leaves)"
+      ],
       "safety_caveat": "Decisive checks = growth form, leaf margin (entire vs toothed/compound), fruit arrangement. Never key on color. (V. ovalifolium / V. alaskaense taxonomy is unsettled — treat as a complex.)",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Vaccinium+ovalifolium", "https://research.fs.usda.gov/feis/species-reviews/vacovl"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Vaccinium+ovalifolium",
+        "https://research.fs.usda.gov/feis/species-reviews/vacovl"
+      ]
     },
     {
       "id": "cascade_oregon_grape",
       "common_name": "Cascade Oregon grape",
       "scientific_name": "Berberis nervosa",
-      "synonyms": ["Mahonia nervosa"],
+      "synonyms": [
+        "Mahonia nervosa"
+      ],
       "edibility": "caution",
       "edible_part": "Blue glaucous berries only. Yellow roots/inner bark are berberine-rich — medicinal/dye, NOT food.",
       "preparation": "Berries raw possible but very tart; standard = cooked + sweetened (jelly/wine; high pectin, often combined with salal).",
@@ -318,12 +438,30 @@
       "habitat": "Understory of submontane-montane conifer/mixed forest; pinnately compound spiny holly-like leaves (9–21 leaflets).",
       "range": "Chiefly W. WA + coast, W. Cascades & NE OR, S. BC. Idaho: rare disjunct panhandle only (LOW-MODERATE).",
       "toxic_lookalikes": [
-        {"common_name": "English holly", "scientific_name": "Ilex aquifolium", "severity": "toxic", "why_confused": "Spiny glossy holly-like leaves; invasive in same forests.", "how_to_tell_apart": "Oregon grape leaves are pinnately COMPOUND (each leaflet one central vein); holly leaves are SIMPLE/net-veined with bright RED berries."},
-        {"common_name": "Buckthorn", "scientific_name": "Rhamnus cathartica / Frangula alnus", "severity": "toxic", "why_confused": "Dark blue-black berries of similar color.", "how_to_tell_apart": "Buckthorn berries grow directly off twigs on simple-leaved shrubs, not in upright clusters on spiny compound foliage."}
+        {
+          "common_name": "English holly",
+          "scientific_name": "Ilex aquifolium",
+          "severity": "toxic",
+          "why_confused": "Spiny glossy holly-like leaves; invasive in same forests.",
+          "how_to_tell_apart": "Oregon grape leaves are pinnately COMPOUND (each leaflet one central vein); holly leaves are SIMPLE/net-veined with bright RED berries."
+        },
+        {
+          "common_name": "Buckthorn",
+          "scientific_name": "Rhamnus cathartica / Frangula alnus",
+          "severity": "toxic",
+          "why_confused": "Dark blue-black berries of similar color.",
+          "how_to_tell_apart": "Buckthorn berries grow directly off twigs on simple-leaved shrubs, not in upright clusters on spiny compound foliage."
+        }
       ],
-      "benign_lookalikes": ["Tall Oregon grape (Berberis aquifolium) — edible", "Salal"],
+      "benign_lookalikes": [
+        "Tall Oregon grape (Berberis aquifolium) — edible",
+        "Salal"
+      ],
       "safety_caveat": "Berberine concentrated in yellow roots/inner bark — not casual food; avoid in pregnancy and for jaundiced infants. Confirm compound spiny leaflets + blue glaucous berry clusters; rule out red-berried holly and blue-berried buckthorn.",
-      "source": ["https://research.fs.usda.gov/feis/species-reviews/mahner", "https://landscapeplants.oregonstate.edu/plants/mahonia-nervosa"]
+      "source": [
+        "https://research.fs.usda.gov/feis/species-reviews/mahner",
+        "https://landscapeplants.oregonstate.edu/plants/mahonia-nervosa"
+      ]
     },
     {
       "id": "saskatoon_serviceberry",
@@ -336,18 +474,37 @@
       "habitat": "Open woods, canyons, hillsides, thickets; sea level to subalpine.",
       "range": "Both sides of crest in WA; throughout OR; ID (HIGH, native and common statewide); S. BC.",
       "toxic_lookalikes": [
-        {"common_name": "Cascara", "scientific_name": "Frangula purshiana", "severity": "toxic", "why_confused": "Dark round drupes on a native shrub.", "how_to_tell_apart": "Cascara fruit in tight clusters along stems, ripens late summer/fall; serviceberry fruit in loose terminal clusters with a persistent 5-lobed calyx scar, ripens June–July."},
-        {"common_name": "Buckthorn", "scientific_name": "Rhamnus cathartica / Frangula alnus", "severity": "toxic", "why_confused": "Dark round berry-like fruit in clusters.", "how_to_tell_apart": "Buckthorn often thorny with inconspicuous flowers; serviceberry is unarmed with showy white 5-petaled spring flowers and a persistent calyx scar."}
+        {
+          "common_name": "Cascara",
+          "scientific_name": "Frangula purshiana",
+          "severity": "toxic",
+          "why_confused": "Dark round drupes on a native shrub.",
+          "how_to_tell_apart": "Cascara fruit in tight clusters along stems, ripens late summer/fall; serviceberry fruit in loose terminal clusters with a persistent 5-lobed calyx scar, ripens June–July."
+        },
+        {
+          "common_name": "Buckthorn",
+          "scientific_name": "Rhamnus cathartica / Frangula alnus",
+          "severity": "toxic",
+          "why_confused": "Dark round berry-like fruit in clusters.",
+          "how_to_tell_apart": "Buckthorn often thorny with inconspicuous flowers; serviceberry is unarmed with showy white 5-petaled spring flowers and a persistent calyx scar."
+        }
       ],
-      "benign_lookalikes": ["Huckleberries/blueberries"],
+      "benign_lookalikes": [
+        "Huckleberries/blueberries"
+      ],
       "safety_caveat": "Eat only ripe flesh; do not eat/crush seeds or make seed extracts (seeds/leaves/bark/twigs are cyanogenic). Best discriminator from toxic buckthorns: white 5-petaled flower + persistent calyx scar + loose terminal clusters.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Amelanchier+alnifolia", "https://plants.usda.gov/home/plantProfile?symbol=AMAL2"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Amelanchier+alnifolia",
+        "https://plants.usda.gov/home/plantProfile?symbol=AMAL2"
+      ]
     },
     {
       "id": "wild_strawberry",
       "common_name": "Wild / woodland strawberry",
       "scientific_name": "Fragaria vesca",
-      "synonyms": ["Fragaria virginiana (companion native species)"],
+      "synonyms": [
+        "Fragaria virginiana (companion native species)"
+      ],
       "edibility": "edible",
       "edible_part": "Ripe red aggregate accessory fruit; young leaves for tea.",
       "preparation": "Raw OK.",
@@ -355,9 +512,15 @@
       "habitat": "F. vesca — moist woods, streambanks, meadows; F. virginiana — open woods to gravelly meadows.",
       "range": "Both species BC to CA; WA both sides; ID (HIGH, both native).",
       "toxic_lookalikes": [],
-      "benign_lookalikes": ["Mock/Indian strawberry (Potentilla indica) — yellow flower, bland, NOT poisonous", "Cinquefoils (Potentilla) — yellow flower, dry fruit, harmless"],
+      "benign_lookalikes": [
+        "Mock/Indian strawberry (Potentilla indica) — yellow flower, bland, NOT poisonous",
+        "Cinquefoils (Potentilla) — yellow flower, dry fruit, harmless"
+      ],
       "safety_caveat": "No deadly confusion. Rule: 3 leaflets + WHITE 5-petaled flower + juicy sweet fragrant red fruit = true strawberry. A yellow flower means mock strawberry (bland) or cinquefoil (dry) — not poisonous, just not a strawberry.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Fragaria+vesca", "https://www.wnps.org/native-plant-directory/122-fragaria-virginiana"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Fragaria+vesca",
+        "https://www.wnps.org/native-plant-directory/122-fragaria-virginiana"
+      ]
     },
     {
       "id": "black_raspberry",
@@ -370,15 +533,22 @@
       "habitat": "Thickets, forest edges/openings, fields, hillsides; low–mid elevation.",
       "range": "Both sides of crest in WA; ID (HIGH); BC to S. CA, east to Rockies.",
       "toxic_lookalikes": [],
-      "benign_lookalikes": ["Other native Rubus (salmonberry, thimbleberry, trailing blackberry, red raspberry) — all edible"],
+      "benign_lookalikes": [
+        "Other native Rubus (salmonberry, thimbleberry, trailing blackberry, red raspberry) — all edible"
+      ],
       "safety_caveat": "Diagnostic: strongly glaucous (whitish-waxy) arching canes with hooked prickles; fruit separates leaving a hollow cap. No deadly lookalike for an aggregate raspberry-form fruit ONCE the Rubus genus is positively confirmed — never use that rule as standalone clearance for any dark berry.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rubus+leucodermis", "https://landscapeplants.oregonstate.edu/plants/rubus-leucodermis"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rubus+leucodermis",
+        "https://landscapeplants.oregonstate.edu/plants/rubus-leucodermis"
+      ]
     },
     {
       "id": "wild_red_raspberry",
       "common_name": "Wild red raspberry",
       "scientific_name": "Rubus idaeus subsp. strigosus",
-      "synonyms": ["Rubus strigosus"],
+      "synonyms": [
+        "Rubus strigosus"
+      ],
       "edibility": "edible",
       "edible_part": "Ripe red aggregate fruit; drupelets separate leaving a hollow cap.",
       "preparation": "Raw OK.",
@@ -386,9 +556,14 @@
       "habitat": "Woodland to open rocky mountain slopes, clearings, streambanks, talus.",
       "range": "Chiefly east of crest in WA; ID (HIGH); AK to CA, east across N. America.",
       "toxic_lookalikes": [],
-      "benign_lookalikes": ["Other red-fruited native Rubus — all edible"],
+      "benign_lookalikes": [
+        "Other red-fruited native Rubus — all edible"
+      ],
       "safety_caveat": "Erect shrub with peeling papery cinnamon bark and bristly canes; confirm a true raspberry-type aggregate (hollow cap on picking); eat only ripe fruit.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rubus+idaeus", "https://research.fs.usda.gov/feis/species-reviews/rubida"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rubus+idaeus",
+        "https://research.fs.usda.gov/feis/species-reviews/rubida"
+      ]
     },
     {
       "id": "soapberry",
@@ -401,11 +576,23 @@
       "habitat": "Moderately dry open-to-wooded conifer areas, openings, slopes; nitrogen-fixing pioneer; an east-side/drier plant.",
       "range": "Both sides of crest in WA; OR; ID (HIGH); BC.",
       "toxic_lookalikes": [
-        {"common_name": "Red baneberry", "scientific_name": "Actaea rubra", "severity": "deadly", "why_confused": "Red berries in forest/montane habitat.", "how_to_tell_apart": "Soapberry has simple oval leaves with rusty/silvery scurfy (brown-dotted) undersides and OPPOSITE leaves; baneberry has compound toothed leaves and dark-eyed berries in an upright raceme."}
+        {
+          "common_name": "Red baneberry",
+          "scientific_name": "Actaea rubra",
+          "severity": "deadly",
+          "why_confused": "Red berries in forest/montane habitat.",
+          "how_to_tell_apart": "Soapberry has simple oval leaves with rusty/silvery scurfy (brown-dotted) undersides and OPPOSITE leaves; baneberry has compound toothed leaves and dark-eyed berries in an upright raceme."
+        }
       ],
-      "benign_lookalikes": ["Other buffaloberry/Shepherdia", "Currants"],
+      "benign_lookalikes": [
+        "Other buffaloberry/Shepherdia",
+        "Currants"
+      ],
       "safety_caveat": "Saponins cause foaming and GI upset (nausea/diarrhea) in quantity; bitterness is a natural deterrent. Foaming when mashed is nearly diagnostic. Not for large-quantity consumption.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Shepherdia+canadensis", "https://idfg.idaho.gov/species/taxa/55106"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Shepherdia+canadensis",
+        "https://idfg.idaho.gov/species/taxa/55106"
+      ]
     },
     {
       "id": "kinnikinnick",
@@ -418,12 +605,30 @@
       "habitat": "Coastal bluffs/prairies, rocky balds, dry subalpine meadows, dry forest openings; low trailing/mat-forming evergreen shrub with small leathery spoon leaves.",
       "range": "Circumboreal; both sides of crest in WA; OR; ID (HIGH); BC.",
       "toxic_lookalikes": [
-        {"common_name": "Red baneberry", "scientific_name": "Actaea rubra", "severity": "deadly", "why_confused": "Bright-red berries in forest/montane habitat.", "how_to_tell_apart": "Bearberry is a low woody evergreen MAT with small simple untoothed spoon leaves and dull mealy scattered berries (no dark eye); baneberry is an erect herb with compound toothed leaves and dark-eyed berries in a raceme."},
-        {"common_name": "Bittersweet nightshade", "scientific_name": "Solanum dulcamara", "severity": "toxic", "why_confused": "Glossy red ovoid berries.", "how_to_tell_apart": "Nightshade is a scrambling/climbing vine with purple star flowers and drooping berry clusters in wet/disturbed sites; bearberry is a dry-habitat ground mat with urn-shaped pink-white flowers."}
+        {
+          "common_name": "Red baneberry",
+          "scientific_name": "Actaea rubra",
+          "severity": "deadly",
+          "why_confused": "Bright-red berries in forest/montane habitat.",
+          "how_to_tell_apart": "Bearberry is a low woody evergreen MAT with small simple untoothed spoon leaves and dull mealy scattered berries (no dark eye); baneberry is an erect herb with compound toothed leaves and dark-eyed berries in a raceme."
+        },
+        {
+          "common_name": "Bittersweet nightshade",
+          "scientific_name": "Solanum dulcamara",
+          "severity": "toxic",
+          "why_confused": "Glossy red ovoid berries.",
+          "how_to_tell_apart": "Nightshade is a scrambling/climbing vine with purple star flowers and drooping berry clusters in wet/disturbed sites; bearberry is a dry-habitat ground mat with urn-shaped pink-white flowers."
+        }
       ],
-      "benign_lookalikes": ["Lingonberry (Vaccinium vitis-idaea) — edible", "Bog cranberry (V. oxycoccos) — edible"],
+      "benign_lookalikes": [
+        "Lingonberry (Vaccinium vitis-idaea) — edible",
+        "Bog cranberry (V. oxycoccos) — edible"
+      ],
       "safety_caveat": "Berries bland/mealy; the real hazard is misID of a red berry. Confirm a low woody evergreen mat + simple untoothed leathery leaves + no dark eye; rule out baneberry and nightshade. Leaves are not casual food.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Arctostaphylos+uva-ursi", "https://poisonousplants.cvmbs.colostate.edu/plant/89"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Arctostaphylos+uva-ursi",
+        "https://poisonousplants.cvmbs.colostate.edu/plant/89"
+      ]
     },
     {
       "id": "highbush_cranberry",
@@ -436,17 +641,31 @@
       "habitat": "Moist woods/swamps, streambanks, wet thickets; OPPOSITE, shallowly 3-lobed maple-like toothed leaves.",
       "range": "Both sides of crest in WA; OR; ID (HIGH); BC; AK to CA.",
       "toxic_lookalikes": [
-        {"common_name": "Red baneberry", "scientific_name": "Actaea rubra", "severity": "deadly", "why_confused": "Red forest berries.", "how_to_tell_apart": "Highbush cranberry has OPPOSITE 3-lobed maple-like leaves and single-stalked drupe clusters; baneberry has compound toothed leaves and dark-eyed berries in a raceme. Easy to separate."}
+        {
+          "common_name": "Red baneberry",
+          "scientific_name": "Actaea rubra",
+          "severity": "deadly",
+          "why_confused": "Red forest berries.",
+          "how_to_tell_apart": "Highbush cranberry has OPPOSITE 3-lobed maple-like leaves and single-stalked drupe clusters; baneberry has compound toothed leaves and dark-eyed berries in a raceme. Easy to separate."
+        }
       ],
-      "benign_lookalikes": ["Guelder rose (V. opulus var. opulus) — more bitter, not toxic", "True cranberries (Vaccinium)"],
+      "benign_lookalikes": [
+        "Guelder rose (V. opulus var. opulus) — more bitter, not toxic",
+        "True cranberries (Vaccinium)"
+      ],
       "safety_caveat": "Edible cooked; large seed + astringency make raw eating poor. Confirm opposite lobed maple-like leaves.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Viburnum+edule", "https://idfg.idaho.gov/species/taxa/59340"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Viburnum+edule",
+        "https://idfg.idaho.gov/species/taxa/59340"
+      ]
     },
     {
       "id": "bunchberry",
       "common_name": "Bunchberry",
       "scientific_name": "Cornus unalaschkensis",
-      "synonyms": ["Cornus canadensis (treated together)"],
+      "synonyms": [
+        "Cornus canadensis (treated together)"
+      ],
       "edibility": "edible",
       "edible_part": "Bright coral-red drupes (6–8 mm) in a tight terminal bunch.",
       "preparation": "Raw OK but bland/mealy with small hard seeds; often better cooked. Unripe berries may cause mild stomach upset.",
@@ -454,17 +673,31 @@
       "habitat": "Moist woods, deep duff, bogs; low to subalpine; low carpet-forming perennial; WHORL of 4–6 dogwood-veined leaves.",
       "range": "Both sides of crest in WA; OR; BC; AK to N. CA. Idaho: MODERATE-HIGH (C. canadensis).",
       "toxic_lookalikes": [
-        {"common_name": "Red baneberry", "scientific_name": "Actaea rubra", "severity": "deadly", "why_confused": "Both low forest plants with clusters of bright red berries.", "how_to_tell_apart": "Bunchberry has a flat whorl of 4–6 simple oval dogwood-veined leaves and a tight low button-like cluster of round drupes (no dark eye); baneberry is taller with compound toothed leaflets and berries in an elongated erect raceme, each with a dark eye."}
+        {
+          "common_name": "Red baneberry",
+          "scientific_name": "Actaea rubra",
+          "severity": "deadly",
+          "why_confused": "Both low forest plants with clusters of bright red berries.",
+          "how_to_tell_apart": "Bunchberry has a flat whorl of 4–6 simple oval dogwood-veined leaves and a tight low button-like cluster of round drupes (no dark eye); baneberry is taller with compound toothed leaflets and berries in an elongated erect raceme, each with a dark eye."
+        }
       ],
-      "benign_lookalikes": ["Wild strawberry", "Twinflower"],
+      "benign_lookalikes": [
+        "Wild strawberry",
+        "Twinflower"
+      ],
       "safety_caveat": "Bunchberry itself is bland/harmless but grows alongside DEADLY red baneberry — never harvest a red berry without confirming the whorl of simple dogwood-veined leaves and the absence of a dark eye / erect raceme.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Cornus+unalaschkensis", "https://research.fs.usda.gov/feis/species-reviews/corcan"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Cornus+unalaschkensis",
+        "https://research.fs.usda.gov/feis/species-reviews/corcan"
+      ]
     },
     {
       "id": "wild_rose_hips",
       "common_name": "Wild rose (rose hips)",
       "scientific_name": "Rosa nutkana",
-      "synonyms": ["Rosa woodsii (companion species)"],
+      "synonyms": [
+        "Rosa woodsii (companion species)"
+      ],
       "edibility": "edible-with-prep",
       "edible_part": "The fleshy outer rind/hypanthium of the ripe hip, and petals. NOT the inner achenes ('seeds') or the surrounding hairs.",
       "preparation": "Rind raw or cooked. The achenes AND irritant hairs MUST be removed (halve and scoop, or cook and strain through fine mesh). Bletting after frost improves palatability.",
@@ -472,15 +705,22 @@
       "habitat": "Thickets, shorelines, forest edges, riparian (R. nutkana); drier interior/sagebrush sites (R. woodsii).",
       "range": "R. nutkana both sides of crest in WA, AK to CA; R. woodsii primarily east of Cascades on the Columbia Plateau. ID (HIGH for R. woodsii).",
       "toxic_lookalikes": [],
-      "benign_lookalikes": ["Other roses (R. gymnocarpa, R. pisocarpa, R. canina) — edible hips, treated the same"],
+      "benign_lookalikes": [
+        "Other roses (R. gymnocarpa, R. pisocarpa, R. canina) — edible hips, treated the same"
+      ],
       "safety_caveat": "The hairs surrounding the achenes inside the hip are folk 'itching powder' — they irritate skin, mouth, throat, and the digestive lining if swallowed. ALL seeds and hairs must be removed before eating. Avoid hips from sprayed roadsides/ornamentals.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rosa+nutkana", "https://research.fs.usda.gov/feis/species-reviews/roswoo"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rosa+nutkana",
+        "https://research.fs.usda.gov/feis/species-reviews/roswoo"
+      ]
     },
     {
       "id": "pacific_crabapple",
       "common_name": "Pacific crabapple",
       "scientific_name": "Malus fusca",
-      "synonyms": ["Pyrus fusca"],
+      "synonyms": [
+        "Pyrus fusca"
+      ],
       "edibility": "edible-with-prep",
       "edible_part": "Small fleshy pome (yellow to purplish-red, 1–1.6 cm). NOT the seeds, NOT the bark.",
       "preparation": "Tart/sour; eaten raw or stored to soften/sweeten over time. Do not eat seeds in quantity (cyanogenic).",
@@ -488,11 +728,23 @@
       "habitat": "Moist woods, swamps, streambanks, open canyons, estuary edges; sea level to moderate elevation.",
       "range": "Chiefly WEST of crest; AK south through coastal BC/WA/OR to NW CA. Idaho: likely ABSENT.",
       "toxic_lookalikes": [
-        {"common_name": "Black hawthorn", "scientific_name": "Crataegus douglasii", "severity": "toxic", "why_confused": "Similar small dark pome, similar habitat, both Rosaceae.", "how_to_tell_apart": "Cut the fruit — crabapple has an apple-like core with several small soft seeds; hawthorn has 1 (to few) rocklike stones a knife won't cut, and bears stout straight thorns. (Hawthorn flesh is itself edible — discard the stone.)"}
+        {
+          "common_name": "Black hawthorn",
+          "scientific_name": "Crataegus douglasii",
+          "severity": "toxic",
+          "why_confused": "Similar small dark pome, similar habitat, both Rosaceae.",
+          "how_to_tell_apart": "Cut the fruit — crabapple has an apple-like core with several small soft seeds; hawthorn has 1 (to few) rocklike stones a knife won't cut, and bears stout straight thorns. (Hawthorn flesh is itself edible — discard the stone.)"
+        }
       ],
-      "benign_lookalikes": ["Domestic apples/crabapples (Malus)", "Serviceberry"],
+      "benign_lookalikes": [
+        "Domestic apples/crabapples (Malus)",
+        "Serviceberry"
+      ],
       "safety_caveat": "Like all apples, the SEEDS contain amygdalin (cyanogenic when crushed) — eat flesh, not seeds; bark also cyanogenic. Verify an apple-like multi-seeded core to rule out hawthorn's single hard stone.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Malus+fusca", "https://botanicgardens.uw.edu/about/blog/2018/10/03/oct18-malus-fusca/"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Malus+fusca",
+        "https://botanicgardens.uw.edu/about/blog/2018/10/03/oct18-malus-fusca/"
+      ]
     },
     {
       "id": "beaked_hazelnut",
@@ -505,17 +757,31 @@
       "habitat": "Mesic forest understory, edges, thickets, canyon bottoms; multi-stemmed shrub with simple doubly-toothed rounded alternate leaves.",
       "range": "var. californica SW BC–W. WA/OR to C. CA; var. cornuta E. WA, N. ID (HIGH), W. MT.",
       "toxic_lookalikes": [
-        {"common_name": "Horse chestnut / buckeye", "scientific_name": "Aesculus spp.", "severity": "toxic", "why_confused": "A smooth brown rounded 'nut' and the 'chestnut' name.", "how_to_tell_apart": "Aesculus seeds are much larger (2–5 cm) with a large pale scar, in a thick leathery/spiny capsule on a tree with opposite palmately-compound leaves; hazelnut is a small ~1–1.5 cm nut in a green bristly tubular husk on a shrub. No Aesculus is native to WA/ID — mainly an urban/ornamental confusion."}
+        {
+          "common_name": "Horse chestnut / buckeye",
+          "scientific_name": "Aesculus spp.",
+          "severity": "toxic",
+          "why_confused": "A smooth brown rounded 'nut' and the 'chestnut' name.",
+          "how_to_tell_apart": "Aesculus seeds are much larger (2–5 cm) with a large pale scar, in a thick leathery/spiny capsule on a tree with opposite palmately-compound leaves; hazelnut is a small ~1–1.5 cm nut in a green bristly tubular husk on a shrub. No Aesculus is native to WA/ID — mainly an urban/ornamental confusion."
+        }
       ],
-      "benign_lookalikes": ["Cultivated filbert/hazelnut (Corylus avellana) — same edible nut"],
+      "benign_lookalikes": [
+        "Cultivated filbert/hazelnut (Corylus avellana) — same edible nut"
+      ],
       "safety_caveat": "PRIMARY hazard is handling: the green husk bristles embed in and irritate bare skin during harvest/de-husking — wear gloves. Tree-nut allergy caution applies.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Corylus+cornuta", "https://research.fs.usda.gov/feis/species-reviews/corcor"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Corylus+cornuta",
+        "https://research.fs.usda.gov/feis/species-reviews/corcor"
+      ]
     },
     {
       "id": "fireweed",
       "common_name": "Fireweed",
       "scientific_name": "Chamerion angustifolium",
-      "synonyms": ["Epilobium angustifolium", "Chamaenerion angustifolium"],
+      "synonyms": [
+        "Epilobium angustifolium",
+        "Chamaenerion angustifolium"
+      ],
       "edibility": "edible-with-prep",
       "edible_part": "Young spring shoots (asparagus-like); young leaves and flowers. Old stems are tough/fibrous.",
       "preparation": "Young shoots raw or cooked like asparagus. Field test: a fresh shoot snaps crisply.",
@@ -523,11 +789,22 @@
       "habitat": "Open/disturbed sites — burns (classic post-fire colonizer), clearcuts, meadows, roadsides, streambanks; sea level to subalpine.",
       "range": "Circumboreal; WA both sides, OR, S. BC. Idaho: MODERATE-HIGH (principal post-fire species in N. Idaho).",
       "toxic_lookalikes": [
-        {"common_name": "Spreading dogbane", "scientific_name": "Apocynum androsaemifolium", "severity": "toxic", "why_confused": "Plausible reddish spring-shoot confusion in shared disturbed habitat (lookalike pairing is LOW-confidence / not well documented).", "how_to_tell_apart": "Dogbane bleeds WHITE milky sap (fireweed has none — the most reliable test) and has opposite leaves and multiple branching stems; fireweed has alternate lance-shaped leaves on a single unbranched stalk."}
+        {
+          "common_name": "Spreading dogbane",
+          "scientific_name": "Apocynum androsaemifolium",
+          "severity": "toxic",
+          "why_confused": "Plausible reddish spring-shoot confusion in shared disturbed habitat (lookalike pairing is LOW-confidence / not well documented).",
+          "how_to_tell_apart": "Dogbane bleeds WHITE milky sap (fireweed has none — the most reliable test) and has opposite leaves and multiple branching stems; fireweed has alternate lance-shaped leaves on a single unbranched stalk."
+        }
       ],
-      "benign_lookalikes": ["Willowherbs (Epilobium spp.)"],
+      "benign_lookalikes": [
+        "Willowherbs (Epilobium spp.)"
+      ],
       "safety_caveat": "The leafless shoot stage is the hardest to ID. Before eating any red-tinged spring shoot confirm: NO milky sap, ALTERNATE leaves, single unbranched stem. Milky sap or opposite leaves = discard (possible toxic dogbane).",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Chamerion+angustifolium", "https://research.fs.usda.gov/feis/species-reviews/chaang"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Chamerion+angustifolium",
+        "https://research.fs.usda.gov/feis/species-reviews/chaang"
+      ]
     },
     {
       "id": "dandelion",
@@ -540,11 +817,22 @@
       "habitat": "Lawns, fields, pastures, roadsides, waste ground; sea level to alpine.",
       "range": "Ubiquitous across WA/OR/S. BC; ID (HIGH).",
       "toxic_lookalikes": [
-        {"common_name": "Hairy cat's-ear (false dandelion)", "scientific_name": "Hypochaeris radicata", "severity": "toxic", "why_confused": "Near-identical yellow head, rosette, milky sap (toxic to HORSES only; itself a human edible).", "how_to_tell_apart": "Cat's-ear has branched solid stalks with more than one head and hairy leaves; true dandelion has a single hollow scape with ONE head and smooth leaves."}
+        {
+          "common_name": "Hairy cat's-ear (false dandelion)",
+          "scientific_name": "Hypochaeris radicata",
+          "severity": "toxic",
+          "why_confused": "Near-identical yellow head, rosette, milky sap (toxic to HORSES only; itself a human edible).",
+          "how_to_tell_apart": "Cat's-ear has branched solid stalks with more than one head and hairy leaves; true dandelion has a single hollow scape with ONE head and smooth leaves."
+        }
       ],
-      "benign_lookalikes": ["Hawkbit, hawksbeard, sow thistle — non-deadly, mostly edible"],
+      "benign_lookalikes": [
+        "Hawkbit, hawksbeard, sow thistle — non-deadly, mostly edible"
+      ],
       "safety_caveat": "No deadly human lookalikes, but confirm the single-head / hollow-scape / basal-rosette signature. Avoid sprayed/roadside ground; caution with Asteraceae allergy or bile-duct obstruction.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Taraxacum+officinale", "https://research.fs.usda.gov/feis/species-reviews/taroff"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Taraxacum+officinale",
+        "https://research.fs.usda.gov/feis/species-reviews/taroff"
+      ]
     },
     {
       "id": "chickweed",
@@ -557,12 +845,29 @@
       "habitat": "Disturbed moist ground — gardens, fields, lawns, trail/forest edges; low sprawling stems.",
       "range": "WA both sides; OR; S. BC; ID (HIGH presence).",
       "toxic_lookalikes": [
-        {"common_name": "Scarlet pimpernel", "scientific_name": "Anagallis arvensis (Lysimachia arvensis)", "severity": "toxic", "why_confused": "Same low sprawling habit, small opposite oval leaves, same habitat; non-flowering plants look very alike.", "how_to_tell_apart": "Pimpernel has a SQUARE stem and sessile leaves with dark glandular dots underneath and salmon/orange/scarlet (or blue) flowers; chickweed has a ROUND stem with a single line of hairs that switches sides at each node, CLEAR sap, stalked dotless lower leaves, and white star flowers."},
-        {"common_name": "Petty spurge", "scientific_name": "Euphorbia peplus", "severity": "toxic", "why_confused": "Similar small weedy habit.", "how_to_tell_apart": "Spurge bleeds MILKY white sap (chickweed sap is clear) and has tiny greenish petalless flowers."}
+        {
+          "common_name": "Scarlet pimpernel",
+          "scientific_name": "Anagallis arvensis (Lysimachia arvensis)",
+          "severity": "toxic",
+          "why_confused": "Same low sprawling habit, small opposite oval leaves, same habitat; non-flowering plants look very alike.",
+          "how_to_tell_apart": "Pimpernel has a SQUARE stem and sessile leaves with dark glandular dots underneath and salmon/orange/scarlet (or blue) flowers; chickweed has a ROUND stem with a single line of hairs that switches sides at each node, CLEAR sap, stalked dotless lower leaves, and white star flowers."
+        },
+        {
+          "common_name": "Petty spurge",
+          "scientific_name": "Euphorbia peplus",
+          "severity": "toxic",
+          "why_confused": "Similar small weedy habit.",
+          "how_to_tell_apart": "Spurge bleeds MILKY white sap (chickweed sap is clear) and has tiny greenish petalless flowers."
+        }
       ],
-      "benign_lookalikes": ["Mouse-ear chickweed (Cerastium fontanum) — benign, hairy all over"],
+      "benign_lookalikes": [
+        "Mouse-ear chickweed (Cerastium fontanum) — benign, hairy all over"
+      ],
       "safety_caveat": "Decisive step is ruling out scarlet pimpernel: confirm a round stem with a switching hair-line, CLEAR (not milky) sap, petiolate dotless lower leaves, and white star flowers. Square stems, dark-dotted sessile leaves, milky sap, or colored flowers are hard stops.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Stellaria+media", "https://plants.usda.gov/home/plantProfile?symbol=STME2"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Stellaria+media",
+        "https://plants.usda.gov/home/plantProfile?symbol=STME2"
+      ]
     },
     {
       "id": "lambs_quarters",
@@ -575,11 +880,24 @@
       "habitat": "Disturbed/over-fertilized ground — fields, gardens, roadsides, waste lots.",
       "range": "WA both sides; OR; ID (HIGH); S. BC.",
       "toxic_lookalikes": [
-        {"common_name": "Black nightshade", "scientific_name": "Solanum nigrum / S. americanum", "severity": "toxic", "why_confused": "Young seedlings/rosettes resemble young lamb's quarters before flowering (riskiest at seedling stage).", "how_to_tell_apart": "Lamb's quarters has a white mealy/farinose 'flour-dusted' coating on new growth (rubs off), often a reddish stem streak, and goosefoot-toothed leaves, and NEVER makes berries; nightshade is smooth/glossy with white/violet flowers and green-to-black berries. Any berry = NOT lamb's quarters."}
+        {
+          "common_name": "Black nightshade",
+          "scientific_name": "Solanum nigrum / S. americanum",
+          "severity": "toxic",
+          "why_confused": "Young seedlings/rosettes resemble young lamb's quarters before flowering (riskiest at seedling stage).",
+          "how_to_tell_apart": "Lamb's quarters has a white mealy/farinose 'flour-dusted' coating on new growth (rubs off), often a reddish stem streak, and goosefoot-toothed leaves, and NEVER makes berries; nightshade is smooth/glossy with white/violet flowers and green-to-black berries. Any berry = NOT lamb's quarters."
+        }
       ],
-      "benign_lookalikes": ["Other goosefoots (Chenopodium/Oxybasis)", "Saltbush (Atriplex)", "Amaranth/pigweed"],
+      "benign_lookalikes": [
+        "Other goosefoots (Chenopodium/Oxybasis)",
+        "Saltbush (Atriplex)",
+        "Amaranth/pigweed"
+      ],
       "safety_caveat": "#1 hazard is young plants vs toxic black nightshade — confirm the mealy coating + goosefoot teeth and never eat any plant in this group bearing berries. Also accumulates NITRATES and OXALATES — caution for kidney stones, gout, pregnancy; boiling reduces oxalate.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Chenopodium+album", "https://plants.usda.gov/home/plantProfile?symbol=CHAL7"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Chenopodium+album",
+        "https://plants.usda.gov/home/plantProfile?symbol=CHAL7"
+      ]
     },
     {
       "id": "sheep_sorrel",
@@ -592,11 +910,22 @@
       "habitat": "Disturbed open ground — balds, prairies, pastures, roadsides, lawns; acidic poor soils.",
       "range": "Naturalized in all four regions; WA both sides; ID (HIGH).",
       "toxic_lookalikes": [
-        {"common_name": "Italian arum (lords-and-ladies)", "scientific_name": "Arum italicum", "severity": "toxic", "why_confused": "Arrowhead/spade-shaped leaves echo sheep sorrel's hastate leaf; established in W. WA/OR.", "how_to_tell_apart": "Arum leaves are large (hand-sized), thick, glossy, often cream/silver-veined, on long fleshy petioles, producing a hooded spathe and orange-red berries and a burning taste; sheep sorrel leaves are small, thin, matte, plain green with two narrow backward lobes and a pleasant sour taste."}
+        {
+          "common_name": "Italian arum (lords-and-ladies)",
+          "scientific_name": "Arum italicum",
+          "severity": "toxic",
+          "why_confused": "Arrowhead/spade-shaped leaves echo sheep sorrel's hastate leaf; established in W. WA/OR.",
+          "how_to_tell_apart": "Arum leaves are large (hand-sized), thick, glossy, often cream/silver-veined, on long fleshy petioles, producing a hooded spathe and orange-red berries and a burning taste; sheep sorrel leaves are small, thin, matte, plain green with two narrow backward lobes and a pleasant sour taste."
+        }
       ],
-      "benign_lookalikes": ["Docks (Rumex crispus, R. obtusifolius) — edible relatives, also oxalate-bearing"],
+      "benign_lookalikes": [
+        "Docks (Rumex crispus, R. obtusifolius) — edible relatives, also oxalate-bearing"
+      ],
       "safety_caveat": "OXALATE caveat — soluble oxalates (the sour taste). Moderation; particular concern for kidney stones/disease, gout, pregnancy. The toxic lookalike Arum italicum carries burning insoluble calcium-oxalate needles and bears a hood and berries (sorrel never does).",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rumex+acetosella", "https://www.nwcb.wa.gov/weeds/italian-arum"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rumex+acetosella",
+        "https://www.nwcb.wa.gov/weeds/italian-arum"
+      ]
     },
     {
       "id": "redwood_sorrel",
@@ -609,17 +938,30 @@
       "habitat": "Shaded, cool, moist conifer understory (Douglas-fir, coast redwood); deep-shade groundcover (leaves fold in sun).",
       "range": "W. WA + Olympics + west-slope Cascades; OR Coast Range + W. Cascades; SW BC. Idaho: likely ABSENT (high confidence).",
       "toxic_lookalikes": [
-        {"common_name": "Pacific poison oak", "scientific_name": "Toxicodendron diversilobum", "severity": "toxic", "why_confused": "Also trifoliate ('leaves of three') west of the Cascades — a CONTACT hazard.", "how_to_tell_apart": "Poison oak is a WOODY shrub/vine with larger oak-like lobed, often glossy reddish leaflets; redwood sorrel is a low non-woody groundcover with three small heart-shaped (notched) leaflets. Woody or oak-lobed = NOT sorrel; do not touch."}
+        {
+          "common_name": "Pacific poison oak",
+          "scientific_name": "Toxicodendron diversilobum",
+          "severity": "toxic",
+          "why_confused": "Also trifoliate ('leaves of three') west of the Cascades — a CONTACT hazard.",
+          "how_to_tell_apart": "Poison oak is a WOODY shrub/vine with larger oak-like lobed, often glossy reddish leaflets; redwood sorrel is a low non-woody groundcover with three small heart-shaped (notched) leaflets. Woody or oak-lobed = NOT sorrel; do not touch."
+        }
       ],
-      "benign_lookalikes": ["Clovers (oval leaflets, not sour)", "Yellow wood sorrels (Oxalis, same oxalate caveat)"],
+      "benign_lookalikes": [
+        "Clovers (oval leaflets, not sour)",
+        "Yellow wood sorrels (Oxalis, same oxalate caveat)"
+      ],
       "safety_caveat": "OXALATE caveat — moderation; avoid with kidney stones, gout, impaired kidney function. Also a contact caveat: do not confuse with poison oak (woody / oak-lobed).",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Oxalis+oregana"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Oxalis+oregana"
+      ]
     },
     {
       "id": "broadleaf_plantain",
       "common_name": "Broadleaf plantain",
       "scientific_name": "Plantago major",
-      "synonyms": ["Plantago lanceolata (narrowleaf, edible relative)"],
+      "synonyms": [
+        "Plantago lanceolata (narrowleaf, edible relative)"
+      ],
       "edibility": "edible-with-prep",
       "edible_part": "Leaves (young preferred); seeds also edible. Older leaves are fibrous.",
       "preparation": "Young leaves raw; older/larger leaves tough — cook like spinach.",
@@ -627,17 +969,31 @@
       "habitat": "Roadsides, lawns, fields, trampled disturbed ground; basal rosette with dense narrow flower spikes.",
       "range": "Introduced, naturalized everywhere across PNW — WA, OR, S. BC, ID (HIGH, ubiquitous).",
       "toxic_lookalikes": [
-        {"common_name": "Foxglove", "scientific_name": "Digitalis purpurea", "severity": "deadly", "why_confused": "First-year foxglove forms a ground-level rosette of soft veined leaves resembling a large plantain rosette; abundant in the same PNW roadsides/clearings.", "how_to_tell_apart": "Plantain leaves have 3–7 smooth PARALLEL veins base-to-tip, are hairless, with smooth/wavy edges; foxglove leaves are softly HAIRY (woolly underside) with a NETTED/pinnate vein pattern and finely toothed/scalloped margins. If in doubt, do not pick."}
+        {
+          "common_name": "Foxglove",
+          "scientific_name": "Digitalis purpurea",
+          "severity": "deadly",
+          "why_confused": "First-year foxglove forms a ground-level rosette of soft veined leaves resembling a large plantain rosette; abundant in the same PNW roadsides/clearings.",
+          "how_to_tell_apart": "Plantain leaves have 3–7 smooth PARALLEL veins base-to-tip, are hairless, with smooth/wavy edges; foxglove leaves are softly HAIRY (woolly underside) with a NETTED/pinnate vein pattern and finely toothed/scalloped margins. If in doubt, do not pick."
+        }
       ],
-      "benign_lookalikes": ["Narrowleaf plantain (P. lanceolata) — edible", "Dock rosettes"],
+      "benign_lookalikes": [
+        "Narrowleaf plantain (P. lanceolata) — edible",
+        "Dock rosettes"
+      ],
       "safety_caveat": "The single most dangerous error is a young plantain rosette vs a first-year FOXGLOVE rosette (can be lethal). Confirm parallel venation and absence of soft hairs before handling. Avoid roadside/sprayed/dog-trafficked ground.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Plantago+major", "https://research.fs.usda.gov/feis/species-reviews/plamaj"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Plantago+major",
+        "https://research.fs.usda.gov/feis/species-reviews/plamaj"
+      ]
     },
     {
       "id": "watercress",
       "common_name": "Watercress",
       "scientific_name": "Nasturtium officinale",
-      "synonyms": ["Rorippa nasturtium-aquaticum"],
+      "synonyms": [
+        "Rorippa nasturtium-aquaticum"
+      ],
       "edibility": "edible-with-prep",
       "edible_part": "Tender leaves, young stems, leafy shoot tips (peppery mustard flavor).",
       "preparation": "Best COOKED, not raw, from any wild/uncontrolled water — cooking destroys liver-fluke metacercariae and pathogens.",
@@ -645,19 +1001,44 @@
       "habitat": "Cold, slow-moving fresh water — spring seeps, stream/creek margins, irrigation ditches, ponds. SAME habitat as deadly water hemlock.",
       "range": "Naturalized, both sides of crest in WA; OR; S. BC; ID (HIGH at state level).",
       "toxic_lookalikes": [
-        {"common_name": "Western water hemlock", "scientific_name": "Cicuta douglasii", "severity": "deadly", "why_confused": "Exact same habitat, often intermingled with watercress.", "how_to_tell_apart": "Water hemlock has white flowers in umbrella UMBELS (vs watercress's racemes of tiny 4-petaled flowers) and a thick CHAMBERED rootstock oozing yellowish oily liquid; watercress has fine fibrous node roots and no chambers."},
-        {"common_name": "Poison hemlock", "scientific_name": "Conium maculatum", "severity": "deadly", "why_confused": "Common in moist ditches/streamsides, can grow adjacent.", "how_to_tell_apart": "Poison hemlock has a hollow hairless stem with PURPLE blotches and a rank/mousy smell; watercress stems are fleshy, green, unspotted, rooting at nodes, smelling of peppery cress."},
-        {"common_name": "Lesser water-parsnip", "scientific_name": "Berula erecta / Sium spp.", "severity": "toxic", "why_confused": "Apiaceae in the same cold streams; pinnate leaves resemble watercress when not flowering.", "how_to_tell_apart": "Umbels not racemes; a white ring/ridge around the leaf petiole base; more upright and sharply serrated."}
+        {
+          "common_name": "Western water hemlock",
+          "scientific_name": "Cicuta douglasii",
+          "severity": "deadly",
+          "why_confused": "Exact same habitat, often intermingled with watercress.",
+          "how_to_tell_apart": "Water hemlock has white flowers in umbrella UMBELS (vs watercress's racemes of tiny 4-petaled flowers) and a thick CHAMBERED rootstock oozing yellowish oily liquid; watercress has fine fibrous node roots and no chambers."
+        },
+        {
+          "common_name": "Poison hemlock",
+          "scientific_name": "Conium maculatum",
+          "severity": "deadly",
+          "why_confused": "Common in moist ditches/streamsides, can grow adjacent.",
+          "how_to_tell_apart": "Poison hemlock has a hollow hairless stem with PURPLE blotches and a rank/mousy smell; watercress stems are fleshy, green, unspotted, rooting at nodes, smelling of peppery cress."
+        },
+        {
+          "common_name": "Lesser water-parsnip",
+          "scientific_name": "Berula erecta / Sium spp.",
+          "severity": "toxic",
+          "why_confused": "Apiaceae in the same cold streams; pinnate leaves resemble watercress when not flowering.",
+          "how_to_tell_apart": "Umbels not racemes; a white ring/ridge around the leaf petiole base; more upright and sharply serrated."
+        }
       ],
-      "benign_lookalikes": ["Fool's watercress (Apium nodiflorum) — an Apiaceae stepping-stone to a dangerous error"],
+      "benign_lookalikes": [
+        "Fool's watercress (Apium nodiflorum) — an Apiaceae stepping-stone to a dangerous error"
+      ],
       "safety_caveat": "DUAL CRITICAL WARNING. (1) DEADLY PROXIMITY: shares cold-stream/seep/ditch habitat with water hemlock and poison hemlock, often intermingled — never harvest without positively excluding every umbel-flowered carrot-family plant nearby. (2) RAW-WATER PARASITE: raw wild watercress is the classic vector for liver fluke (Fasciola) and can carry Giardia — cook thoroughly.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Nasturtium+officinale", "https://www.ars.usda.gov/pacific-west-area/logan-ut/poisonous-plant-research/docs/water-hemlock-cicuta-douglasii/"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Nasturtium+officinale",
+        "https://www.ars.usda.gov/pacific-west-area/logan-ut/poisonous-plant-research/docs/water-hemlock-cicuta-douglasii/"
+      ]
     },
     {
       "id": "pacific_spring_beauty",
       "common_name": "Pacific spring beauty / candy flower",
       "scientific_name": "Claytonia sibirica",
-      "synonyms": ["Montia sibirica"],
+      "synonyms": [
+        "Montia sibirica"
+      ],
       "edibility": "edible-with-prep",
       "edible_part": "Above-ground leaves, stems, flowers (like true miner's lettuce, C. perfoliata).",
       "preparation": "Raw OK (salad) or cooked. Cooking reduces soluble oxalate; moderation.",
@@ -665,15 +1046,23 @@
       "habitat": "Moist shady places — forest floors, streambanks, seeps, wet meadows; fleshy, opposite heart-shaped stem leaves, white-to-pink candy-striped flowers.",
       "range": "Native AK to CA, both sides of crest in WA, across S. BC. Idaho: MODERATE/LOW (SE margin of range only).",
       "toxic_lookalikes": [],
-      "benign_lookalikes": ["C. perfoliata (true miner's lettuce) — edible", "C. cordifolia — edible", "Chickweed (Stellaria) — edible"],
+      "benign_lookalikes": [
+        "C. perfoliata (true miner's lettuce) — edible",
+        "C. cordifolia — edible",
+        "Chickweed (Stellaria) — edible"
+      ],
       "safety_caveat": "Contains soluble OXALATES (relative C. perfoliata is documented high in oxalate); large/chronic consumption can stress kidneys. Moderation; avoid with kidney/oxalate issues; cook to reduce.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Claytonia+sibirica"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Claytonia+sibirica"
+      ]
     },
     {
       "id": "cow_parsnip",
       "common_name": "Cow parsnip",
       "scientific_name": "Heracleum maximum",
-      "synonyms": ["Heracleum lanatum"],
+      "synonyms": [
+        "Heracleum lanatum"
+      ],
       "edibility": "caution",
       "edible_part": "Young PEELED leaf-stalks and flower-bud stalks, harvested in spring BEFORE flowering; dried seeds (spice). NOT the root, NOT mature/flowering stalks.",
       "preparation": "MUST PEEL + cooking recommended — unpeeled stalks cause itchy mouth/blistering. Handle with GLOVES; wash skin immediately after contact. Raw is not advised for non-experts.",
@@ -681,13 +1070,37 @@
       "habitat": "Moist areas — wet meadows, streambanks, roadsides, forest edges; robust single-stemmed perennial 1–3 m with broad maple-like lobed leaves.",
       "range": "WA both sides; OR; S. BC; AK to CA. Idaho: MEDIUM-HIGH.",
       "toxic_lookalikes": [
-        {"common_name": "Poison hemlock", "scientific_name": "Conium maculatum", "severity": "deadly", "why_confused": "Same family, tall stout stems, white compound umbels, coarse foliage, moist disturbed habitat.", "how_to_tell_apart": "Poison hemlock stems are hairless, smooth, with PURPLE blotches and finely ferny lacy foliage and a rank/mousy smell; cow parsnip stems are fuzzy/woolly-hairy, solid green (no purple), with broad maple-like rounded-lobed leaves."},
-        {"common_name": "Western water hemlock", "scientific_name": "Cicuta douglasii", "severity": "deadly", "why_confused": "Apiaceae, white umbels, overlapping wet habitats.", "how_to_tell_apart": "Water hemlock has narrow lance-shaped 2–3x pinnately divided feathery leaves and a chambered root; cow parsnip has broad maple-like leaflets and a non-chambered fuzzy stem."},
-        {"common_name": "Giant hogweed", "scientific_name": "Heracleum mantegazzianum", "severity": "toxic", "why_confused": "Same genus, nearly identical gestalt — the most common dangerous confusion.", "how_to_tell_apart": "Hogweed is much larger (to ~14 ft) with conspicuously mottled purple/reddish bristly stems and deeply incised jagged leaflets; cow parsnip is smaller with solid-green soft-woolly stems and rounded leaf lobes. (Hogweed is a regulated invasive — report it.)"}
+        {
+          "common_name": "Poison hemlock",
+          "scientific_name": "Conium maculatum",
+          "severity": "deadly",
+          "why_confused": "Same family, tall stout stems, white compound umbels, coarse foliage, moist disturbed habitat.",
+          "how_to_tell_apart": "Poison hemlock stems are hairless, smooth, with PURPLE blotches and finely ferny lacy foliage and a rank/mousy smell; cow parsnip stems are fuzzy/woolly-hairy, solid green (no purple), with broad maple-like rounded-lobed leaves."
+        },
+        {
+          "common_name": "Western water hemlock",
+          "scientific_name": "Cicuta douglasii",
+          "severity": "deadly",
+          "why_confused": "Apiaceae, white umbels, overlapping wet habitats.",
+          "how_to_tell_apart": "Water hemlock has narrow lance-shaped 2–3x pinnately divided feathery leaves and a chambered root; cow parsnip has broad maple-like leaflets and a non-chambered fuzzy stem."
+        },
+        {
+          "common_name": "Giant hogweed",
+          "scientific_name": "Heracleum mantegazzianum",
+          "severity": "toxic",
+          "why_confused": "Same genus, nearly identical gestalt — the most common dangerous confusion.",
+          "how_to_tell_apart": "Hogweed is much larger (to ~14 ft) with conspicuously mottled purple/reddish bristly stems and deeply incised jagged leaflets; cow parsnip is smaller with solid-green soft-woolly stems and rounded leaf lobes. (Hogweed is a regulated invasive — report it.)"
+        }
       ],
-      "benign_lookalikes": ["Wild parsnip (yellow flowers)", "Angelica (rounded umbels)"],
+      "benign_lookalikes": [
+        "Wild parsnip (yellow flowers)",
+        "Angelica (rounded umbels)"
+      ],
       "safety_caveat": "TWO independent dangers. (1) PHOTOTOXIC SAP: furanocoumarins cause phytophotodermatitis (burning, blistering) with sun exposure — gloves, long sleeves, wash skin immediately. (2) DEADLY-LOOKALIKE RISK: routinely confused with poison hemlock and water hemlock (either can KILL with a small amount) and giant hogweed (severe burns). Never consume any wild Apiaceae without expert hands-on confirmation.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Heracleum+maximum", "https://hortsense.cahnrs.wsu.edu/fact-sheet/weeds-cow-parsnip-heracleum-maximum/"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Heracleum+maximum",
+        "https://hortsense.cahnrs.wsu.edu/fact-sheet/weeds-cow-parsnip-heracleum-maximum/"
+      ]
     },
     {
       "id": "springbank_clover",
@@ -700,15 +1113,24 @@
       "habitat": "Coastal dunes, tidal/estuarine marshes, moist meadows, streambanks; stoloniferous perennial with reddish-purple flower heads.",
       "range": "BC south along the Pacific Coast, east to ID. WA chiefly west of the Cascades. Idaho: MODERATE-HIGH presence, but the food tradition is coastal.",
       "toxic_lookalikes": [],
-      "benign_lookalikes": ["Clovers (Trifolium repens/pratense) — benign", "Wood sorrel (Oxalis) — sour, oxalate caution, not deadly; true clover has rounded/oval leaflets vs Oxalis heart-shaped notched"],
+      "benign_lookalikes": [
+        "Clovers (Trifolium repens/pratense) — benign",
+        "Wood sorrel (Oxalis) — sour, oxalate caution, not deadly; true clover has rounded/oval leaflets vs Oxalis heart-shaped notched"
+      ],
       "safety_caveat": "A well-documented traditional Indigenous food of many Northwest Coast peoples. Confirm species ID; harvest sustainably (estuarine populations are limited).",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Trifolium+wormskioldii", "https://plants.usda.gov/home/plantProfile?symbol=TRWO"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Trifolium+wormskioldii",
+        "https://plants.usda.gov/home/plantProfile?symbol=TRWO"
+      ]
     },
     {
       "id": "common_camas",
       "common_name": "Common camas",
       "scientific_name": "Camassia quamash",
-      "synonyms": ["Quamassia quamash", "Camassia esculenta"],
+      "synonyms": [
+        "Quamassia quamash",
+        "Camassia esculenta"
+      ],
       "edibility": "caution",
       "edible_part": "Bulb (deep-seated, tear-drop shaped). Historically a major NW Indigenous staple food.",
       "preparation": "Traditionally pit-roasted/steamed for an extended period (often 24–48+ hours), converting inulin to digestible fructose. Raw bulbs are not eaten. CRITICAL: cooking does NOT detoxify a misidentified death-camas bulb — preparation is irrelevant if species ID is wrong.",
@@ -716,10 +1138,19 @@
       "habitat": "Open moist meadows, prairies, grassy slopes that dry by late spring; lowland to mid-elevation.",
       "range": "S. BC to CA, WA/OR/ID, east to MT/UT/WY. HIGH at species level.",
       "toxic_lookalikes": [
-        {"common_name": "Death camas", "scientific_name": "Toxicoscordion venenosum", "severity": "deadly", "why_confused": "Grows INTERMIXED in the same meadows; bulbs and non-flowering grass-like leaves are essentially IDENTICAL — the single most dangerous confusion in this dataset.", "how_to_tell_apart": "FLOWER COLOR is the only reliable field cue — camas = pale-to-deep BLUE/VIOLET; death camas = CREAM/WHITE to greenish. Bulbs are NOT diagnostic and neither has an onion odor. When not flowering, the two cannot be reliably separated."}
+        {
+          "common_name": "Death camas",
+          "scientific_name": "Toxicoscordion venenosum",
+          "severity": "deadly",
+          "why_confused": "Grows INTERMIXED in the same meadows; bulbs and non-flowering grass-like leaves are essentially IDENTICAL — the single most dangerous confusion in this dataset.",
+          "how_to_tell_apart": "FLOWER COLOR is the only reliable field cue — camas = pale-to-deep BLUE/VIOLET; death camas = CREAM/WHITE to greenish. Bulbs are NOT diagnostic and neither has an onion odor. When not flowering, the two cannot be reliably separated."
+        }
       ],
       "safety_caveat": "Positively identify ONLY when in flower and the flowers are unambiguously blue/violet. A single mixed-in white-flowered death-camas bulb can be fatal. When not flowering, do not harvest.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Camassia+quamash", "https://research.fs.usda.gov/feis/species-reviews/camqua"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Camassia+quamash",
+        "https://research.fs.usda.gov/feis/species-reviews/camqua"
+      ]
     },
     {
       "id": "common_cattail",
@@ -732,16 +1163,27 @@
       "habitat": "Marshes, ponds, lakeshores, slow water, wet ditches; sea level to mid-elevation.",
       "range": "Throughout North America; both sides of crest in WA. HIGH.",
       "toxic_lookalikes": [
-        {"common_name": "Yellow flag iris", "scientific_name": "Iris pseudacorus", "severity": "toxic", "why_confused": "Both form clumps of erect sword-like leaves in the same wetland margins; before flowering the rosettes look similar.", "how_to_tell_apart": "Cattail leaves are D-shaped/half-round (spongy), wrapping a rounded stalk, with no flat fan and no reddish base; iris leaves are flat in one plane with a raised midrib, in a flat basal fan, base often pink/red-tinged. The toxic iris rhizome is exactly the part most likely mistaken for the edible cattail rhizome."}
+        {
+          "common_name": "Yellow flag iris",
+          "scientific_name": "Iris pseudacorus",
+          "severity": "toxic",
+          "why_confused": "Both form clumps of erect sword-like leaves in the same wetland margins; before flowering the rosettes look similar.",
+          "how_to_tell_apart": "Cattail leaves are D-shaped/half-round (spongy), wrapping a rounded stalk, with no flat fan and no reddish base; iris leaves are flat in one plane with a raised midrib, in a flat basal fan, base often pink/red-tinged. The toxic iris rhizome is exactly the part most likely mistaken for the edible cattail rhizome."
+        }
       ],
       "safety_caveat": "Chief hazard is confusing non-flowering cattail with yellow flag iris — vegetative-only ID is unreliable; never sample-taste to ID. Wetland foraging also carries pollutant/contamination risk in tubers/rhizomes.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Typha+latifolia", "https://kingcounty.gov/en/legacy/services/environment/animals-and-plants/noxious-weeds/weed-identification/yellow-flag-iris"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Typha+latifolia",
+        "https://kingcounty.gov/en/legacy/services/environment/animals-and-plants/noxious-weeds/weed-identification/yellow-flag-iris"
+      ]
     },
     {
       "id": "wapato",
       "common_name": "Wapato / broadleaf arrowhead",
       "scientific_name": "Sagittaria latifolia",
-      "synonyms": ["duck potato"],
+      "synonyms": [
+        "duck potato"
+      ],
       "edibility": "caution",
       "edible_part": "Starchy tubers/corms at the ends of underground rhizomes — NOT the leaves/stems/above-ground parts.",
       "preparation": "Cooked only — never raw (raw tubers are acrid). Boiled, roasted, or baked.",
@@ -749,14 +1191,721 @@
       "habitat": "Wetlands — ditches, ponds, lake margins, marshes, shallow standing water and mud; emergent.",
       "range": "WA both sides (HIGH), OR (HIGH), S. BC (HIGH). Idaho: UNCONFIRMED (IDFG lists occurrence 'Unknown/Undetermined').",
       "toxic_lookalikes": [
-        {"common_name": "Arrow arum", "scientific_name": "Peltandra virginica", "severity": "toxic", "why_confused": "Arrow-shaped (sagittate) leaf silhouette closely resembles Sagittaria; both emergent wetland plants. (Peltandra is mainly eastern, uncommon in the PNW.)", "how_to_tell_apart": "VENATION — Peltandra is pinnate-netted with a marginal collecting vein looping the edge; Sagittaria has several prominent near-parallel veins radiating from the base, no netted marginal vein. FLOWERS — Peltandra is an aroid spathe-and-spadix; Sagittaria has whorls of showy 3-petaled white flowers. Only Sagittaria makes edible terminal tubers."}
+        {
+          "common_name": "Arrow arum",
+          "scientific_name": "Peltandra virginica",
+          "severity": "toxic",
+          "why_confused": "Arrow-shaped (sagittate) leaf silhouette closely resembles Sagittaria; both emergent wetland plants. (Peltandra is mainly eastern, uncommon in the PNW.)",
+          "how_to_tell_apart": "VENATION — Peltandra is pinnate-netted with a marginal collecting vein looping the edge; Sagittaria has several prominent near-parallel veins radiating from the base, no netted marginal vein. FLOWERS — Peltandra is an aroid spathe-and-spadix; Sagittaria has whorls of showy 3-petaled white flowers. Only Sagittaria makes edible terminal tubers."
+        }
       ],
-      "benign_lookalikes": ["Other Sagittaria (e.g., S. cuneata) — congener confusion, not poisoning"],
+      "benign_lookalikes": [
+        "Other Sagittaria (e.g., S. cuneata) — congener confusion, not poisoning"
+      ],
       "safety_caveat": "Dominant danger is misidentification by leaf shape. Calcium-oxalate aroids can cause severe oral/GI irritation and airway swelling. Confirm via flowers, venation, and the presence of true terminal tubers; when uncertain, do not consume.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Sagittaria+latifolia", "https://idfg.idaho.gov/species/taxa/51786"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Sagittaria+latifolia",
+        "https://idfg.idaho.gov/species/taxa/51786"
+      ]
+    },
+    {
+      "id": "coastal_black_gooseberry",
+      "common_name": "Coastal black gooseberry",
+      "scientific_name": "Ribes divaricatum",
+      "synonyms": [
+        "straggly gooseberry",
+        "spreading gooseberry",
+        "wild gooseberry"
+      ],
+      "edibility": "edible",
+      "edible_part": "Ripe berry (shiny black-purple, 1 cm, with a dried flower remnant at the tip).",
+      "preparation": "Raw when fully black-ripe; also juiced, cooked, or dried. Green fruit is sour but usable cooked.",
+      "season": "Berries ripen mid to late summer (July–August).",
+      "habitat": "Open woods, thickets, forest edges, streambanks, roadsides; often in dappled sun.",
+      "range": "Chiefly west of the Cascade crest (W. WA/OR, coastal/S. BC) and the Columbia Gorge; local elsewhere.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Other Ribes gooseberries/currants — edible to insipid, none deadly"
+      ],
+      "safety_caveat": "One of the finest wild PNW gooseberries; no deadly lookalike. Woody arching stems bear 1–3 stout spines at each node — a currant/gooseberry trait, not a berry-lookalike risk. Avoid sprayed roadside plants.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Ribes+divaricatum",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Ribes+divaricatum"
+      ]
+    },
+    {
+      "id": "black_hawthorn",
+      "common_name": "Black hawthorn",
+      "scientific_name": "Crataegus douglasii",
+      "synonyms": [
+        "Douglas hawthorn",
+        "haws"
+      ],
+      "edibility": "edible",
+      "edible_part": "Ripe haw (small blackish-purple pome). Flesh only — do not chew/crush the seeds.",
+      "preparation": "Eat the flesh raw or cook into jelly/leather; spit the seeds. Mealy but sweet when ripe.",
+      "season": "Late summer to fall.",
+      "habitat": "Streambanks, moist thickets, open woods, fence lines; forms dense thorny thickets.",
+      "range": "Widespread across WA/OR/ID and S. BC, both sides of the Cascades.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Saskatoon/serviceberry — edible (no thorns, softer fruit)"
+      ],
+      "safety_caveat": "Stout 1–3 cm thorns identify a hawthorn. Like all rose-family stone/pome seeds, the SEEDS contain cyanogenic compounds — eat only the flesh, never crush and swallow the pips.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Crataegus+douglasii",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Crataegus+douglasii"
+      ]
+    },
+    {
+      "id": "chokecherry",
+      "common_name": "Chokecherry",
+      "scientific_name": "Prunus virginiana",
+      "synonyms": [
+        "choke cherry"
+      ],
+      "edibility": "edible-with-prep",
+      "edible_part": "Ripe cherry FLESH only (dark red to black). Pits, leaves, twigs, and green fruit are cyanogenic — not food.",
+      "preparation": "Cook the pitted flesh into jelly/syrup/leather (traditional). Astringent raw. NEVER crush or eat the stones — they release cyanide.",
+      "season": "Late summer.",
+      "habitat": "Thickets, forest edges, draws, streambanks, open slopes.",
+      "range": "Widespread across WA/OR/ID and S. BC.",
+      "toxic_lookalikes": [
+        "Bittersweet nightshade (Solanum dulcamara) — toxic soft red berries in loose clusters, NOT stone fruit"
+      ],
+      "benign_lookalikes": [
+        "Bitter cherry (Prunus emarginata) — bitter, seeds likewise cyanogenic"
+      ],
+      "safety_caveat": "The flesh is edible cooked but the STONES, leaves, and wilted twigs contain cyanogenic glycosides — livestock and people have been poisoned by crushed pits or wilted foliage. Spit every pit; cook the flesh. Treat as edible-with-prep, never a casual raw snack.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Prunus+virginiana",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Prunus+virginiana"
+      ]
+    },
+    {
+      "id": "bog_cranberry",
+      "common_name": "Bog cranberry",
+      "scientific_name": "Vaccinium oxycoccos",
+      "synonyms": [
+        "wild cranberry",
+        "small cranberry",
+        "Oxycoccus oxycoccos"
+      ],
+      "edibility": "edible",
+      "edible_part": "Ripe red berry.",
+      "preparation": "Raw (very tart) or cooked/sweetened like commercial cranberry. Improves after frost.",
+      "season": "Fall, persisting into winter.",
+      "habitat": "Sphagnum bogs and wet peatlands; berries sit on threadlike creeping stems over moss.",
+      "range": "Scattered in bogs across WA/OR/ID and BC; locally common where suitable peatland exists.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Kinnikinnick/bearberry — mealy red berry, but on a woody mat, not floating on sphagnum"
+      ],
+      "safety_caveat": "A true cranberry with no deadly lookalike; the sphagnum-bog habitat and threadlike stems are distinctive. Bogs are fragile and easy to sink into — tread carefully.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Vaccinium+oxycoccos",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Vaccinium+oxycoccos"
+      ]
+    },
+    {
+      "id": "cascade_huckleberry",
+      "common_name": "Cascade huckleberry",
+      "scientific_name": "Vaccinium deliciosum",
+      "synonyms": [
+        "blue-leaved huckleberry",
+        "rainier blueberry"
+      ],
+      "edibility": "edible",
+      "edible_part": "Ripe blue berry with a pale bloom.",
+      "preparation": "Raw, or cooked/baked/dried like blueberry.",
+      "season": "Late summer at high elevation.",
+      "habitat": "Subalpine meadows, heath, and open slopes near/above tree line.",
+      "range": "Cascade and Olympic high country in WA/OR and S. BC.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Other blue Vaccinium (oval-leaf, black huckleberry) — all edible"
+      ],
+      "safety_caveat": "No deadly blue-berry lookalike in PNW alpine; the whole Vaccinium group is safe. (The deadly red/dark forest-berry lookalike is baneberry — a soft herb, not a low shrub.)",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Vaccinium+deliciosum",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Vaccinium+deliciosum"
+      ]
+    },
+    {
+      "id": "nodding_onion",
+      "common_name": "Nodding onion",
+      "scientific_name": "Allium cernuum",
+      "synonyms": [
+        "wild onion",
+        "lady's leek"
+      ],
+      "edibility": "caution",
+      "edible_part": "Bulb, leaves, and flowers — strongly onion-flavored.",
+      "preparation": "Raw sparingly, or cooked/steamed. Strong; use in small amounts.",
+      "season": "Leaves spring; bulbs best late summer; nodding pink flower cluster mid-summer.",
+      "habitat": "Open rocky slopes, bluffs, meadows, grassy balds.",
+      "range": "Widespread across WA/OR/ID and S. BC.",
+      "toxic_lookalikes": [
+        "Death camas (Toxicoscordion venenosum) — DEADLY; grows in the same meadows and looks similar when not in flower"
+      ],
+      "benign_lookalikes": [],
+      "safety_caveat": "SMELL TEST IS THE SAFETY RULE: a true wild onion smells unmistakably of onion when crushed; death camas does NOT. If it doesn't smell strongly of onion, do not eat it — it may be death camas, which cooking does not detoxify. Same highest-stakes pairing as common camas.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Allium+cernuum",
+        "https://www.pnwflowers.com/flower/allium-cernuum"
+      ]
+    },
+    {
+      "id": "bracken_fiddleheads",
+      "common_name": "Bracken fern (fiddleheads)",
+      "scientific_name": "Pteridium aquilinum",
+      "synonyms": [
+        "brake fern",
+        "bracken"
+      ],
+      "edibility": "caution",
+      "edible_part": "Tightly coiled young fiddlehead only, before the frond unfurls.",
+      "preparation": "Historically boiled/blanched. Modern guidance: AVOID as regular food.",
+      "season": "Early spring.",
+      "habitat": "Clearings, burns, roadsides, open forest — extremely common.",
+      "range": "Ubiquitous across WA/OR/ID and BC.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Lady fern & other fern fiddleheads — traditional foods, but ID the species first"
+      ],
+      "safety_caveat": "Marked caution despite being widely eaten historically: bracken contains ptaquiloside, a documented carcinogen linked to stomach cancer, and thiaminase which destroys vitamin B1. Many current guides advise against eating it at all. Not a safe casual green — included so foragers recognize and think twice, not to encourage harvest.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Pteridium+aquilinum",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Pteridium+aquilinum"
+      ]
+    },
+    {
+      "id": "lady_fern_fiddleheads",
+      "common_name": "Lady fern (fiddleheads)",
+      "scientific_name": "Athyrium filix-femina",
+      "synonyms": [
+        "lady fern"
+      ],
+      "edibility": "edible-with-prep",
+      "edible_part": "Young tightly coiled fiddlehead, before unfurling.",
+      "preparation": "Cook thoroughly (boil/steam then sauté). Do not eat raw.",
+      "season": "Early spring.",
+      "habitat": "Moist shaded forest, streambanks, seeps.",
+      "range": "Widespread across WA/OR/ID and BC.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Bracken fiddleheads — see caution entry; avoid confusing the two"
+      ],
+      "safety_caveat": "A traditional PNW fiddlehead, but ALL wild fiddleheads should be cooked (raw ferns can cause GI upset) and positively ID'd to species before eating. Harvest only a few coils per crown so the plant survives.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Athyrium+filix-femina",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Athyrium+filix-femina"
+      ]
+    },
+    {
+      "id": "licorice_fern",
+      "common_name": "Licorice fern",
+      "scientific_name": "Polypodium glycyrrhiza",
+      "synonyms": [
+        "licorice-root fern"
+      ],
+      "edibility": "edible",
+      "edible_part": "Rhizome — chewed as a sweet licorice-flavored flavoring/tea, not a bulk food.",
+      "preparation": "Chew a small piece of cleaned rhizome, or steep for tea. Used in tiny amounts.",
+      "season": "Rhizome available year-round; fronds greenest in the wet season.",
+      "habitat": "Grows as an epiphyte on mossy bigleaf maple trunks and on damp logs/rocks.",
+      "range": "West of the Cascades in WA/OR and coastal BC.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [],
+      "safety_caveat": "A flavoring, not a staple. Distinctive habit (growing out of moss on maple bark) and sweet licorice taste. Harvest sparingly.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Polypodium+glycyrrhiza",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Polypodium+glycyrrhiza"
+      ]
+    },
+    {
+      "id": "sitka_spruce_tips",
+      "common_name": "Sitka spruce (tips)",
+      "scientific_name": "Picea sitchensis",
+      "synonyms": [
+        "spruce tips"
+      ],
+      "edibility": "edible",
+      "edible_part": "New spring growth tips (bright soft green, still tender), before they harden.",
+      "preparation": "Raw in small amounts (tart, citrusy, vitamin C), or made into tea/syrup/seasoning.",
+      "season": "Spring flush only.",
+      "habitat": "Coastal forests, often within the fog belt.",
+      "range": "Coastal WA/OR and BC; not an interior species.",
+      "toxic_lookalikes": [
+        "Pacific yew (Taxus brevifolia) — DEADLY foliage; flat soft needles, NO woody cone, red berry-like aril"
+      ],
+      "benign_lookalikes": [
+        "Other conifer tips (fir, hemlock tree) — edible; pine/spruce tips vary in flavor"
+      ],
+      "safety_caveat": "Conifer-tip foraging rule: KNOW YOUR CONIFER FIRST. Spruce needles are stiff, sharp, and square (roll between fingers). Never eat tips from yew (soft flat needles, red aril, no cone — deadly) and avoid ornamental conifers you can't ID. Spruce, fir, Douglas-fir, and true tree-hemlock tips are the safe group.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Picea+sitchensis",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Picea+sitchensis"
+      ]
+    },
+    {
+      "id": "douglas_fir_tips",
+      "common_name": "Douglas-fir (tips)",
+      "scientific_name": "Pseudotsuga menziesii",
+      "synonyms": [
+        "doug fir tips"
+      ],
+      "edibility": "edible",
+      "edible_part": "New spring growth tips.",
+      "preparation": "Raw sparingly, or tea/syrup/seasoning. Tangy, citrus-pine flavor.",
+      "season": "Spring flush.",
+      "habitat": "The dominant conifer of PNW lowland and montane forest.",
+      "range": "Widespread across WA/OR/ID and S. BC.",
+      "toxic_lookalikes": [
+        "Pacific yew (Taxus brevifolia) — DEADLY; soft flat needles, red aril, no woody cone"
+      ],
+      "benign_lookalikes": [
+        "Spruce, fir, true tree-hemlock tips — all edible conifer tips"
+      ],
+      "safety_caveat": "Despite the name confusion, Douglas-fir is NOT related to poison hemlock (a carrot-family weed) — the shared word 'hemlock/fir' is meaningless here. Distinguish by the unique 3-pronged 'mouse-tail' bracts on the cones. As with all conifer tips, positively ID the tree and never harvest from yew or unknown ornamentals.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Pseudotsuga+menziesii",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Pseudotsuga+menziesii"
+      ]
+    },
+    {
+      "id": "western_hemlock_tree_tips",
+      "common_name": "Western hemlock tree (tips/inner bark)",
+      "scientific_name": "Tsuga heterophylla",
+      "synonyms": [
+        "hemlock tree",
+        "western hemlock"
+      ],
+      "edibility": "edible",
+      "edible_part": "New needle tips (tea) and, traditionally, the cambium/inner bark.",
+      "preparation": "Steep tips for a mild vitamin-C tea; inner bark was scraped and eaten traditionally.",
+      "season": "Tips in spring; bark in spring when sap runs.",
+      "habitat": "Shaded moist conifer forest; the climax tree of much PNW westside forest.",
+      "range": "West of the Cascades in WA/OR and coastal BC; also N. Idaho.",
+      "toxic_lookalikes": [
+        "Pacific yew (Taxus brevifolia) — DEADLY; also has flat needles — check for the red aril and absence of small cones"
+      ],
+      "benign_lookalikes": [
+        "Spruce, fir, Douglas-fir tips — edible"
+      ],
+      "safety_caveat": "CRITICAL NAME TRAP: the western hemlock TREE (a conifer, Tsuga) is completely unrelated and NON-toxic — it shares only a name with poison/water hemlock (deadly carrot-family herbs, Conium/Cicuta). The tree has needles, bark, and tiny cones; the poisonous 'hemlocks' are soft herbaceous plants with lacy leaves and white flower umbels. Never let the word 'hemlock' alone drive an ID either way.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Tsuga+heterophylla",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Tsuga+heterophylla"
+      ]
+    },
+    {
+      "id": "purslane",
+      "common_name": "Common purslane",
+      "scientific_name": "Portulaca oleracea",
+      "synonyms": [
+        "pigweed",
+        "pursley"
+      ],
+      "edibility": "edible",
+      "edible_part": "Fleshy leaves and stems.",
+      "preparation": "Raw in salads (lemony, succulent) or cooked. Rich in omega-3s.",
+      "season": "Summer.",
+      "habitat": "Gardens, sidewalks, cultivated ground, disturbed soil; a sprawling mat.",
+      "range": "Widespread weed across WA/OR/ID.",
+      "toxic_lookalikes": [
+        "Spurge (Euphorbia spp.) — exudes MILKY sap when broken; toxic. Purslane sap is clear/watery."
+      ],
+      "benign_lookalikes": [],
+      "safety_caveat": "Distinguish from prostrate spurge: snap a stem — purslane has thick reddish stems and NO milky sap; spurge is thin and bleeds white latex. Purslane is high in oxalates, so those prone to kidney stones should moderate intake.",
+      "source": [
+        "https://pfaf.org/user/Plant.aspx?LatinName=Portulaca+oleracea",
+        "https://plants.usda.gov/plant-profile/POOL"
+      ]
+    },
+    {
+      "id": "curly_dock",
+      "common_name": "Curly dock",
+      "scientific_name": "Rumex crispus",
+      "synonyms": [
+        "yellow dock",
+        "curled dock"
+      ],
+      "edibility": "edible-with-prep",
+      "edible_part": "Young leaves (cooked) and, later, the dry seeds.",
+      "preparation": "Cook young leaves like spinach, ideally in a change of water to cut sourness/oxalates. Seeds parched and ground.",
+      "season": "Leaves spring; seeds late summer.",
+      "habitat": "Fields, ditches, roadsides, disturbed ground; wavy-edged leaves, rusty seed stalk.",
+      "range": "Ubiquitous weed across WA/OR/ID.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Sheep sorrel (Rumex acetosella) — smaller, arrow-shaped, also edible with oxalate caution"
+      ],
+      "safety_caveat": "High in oxalic acid — cook it and don't eat large quantities raw or often; those with kidney/gout issues should limit it. No deadly lookalike, but foxglove rosettes can look vaguely similar to a beginner: dock leaves are smooth/hairless with a papery sheath (ocrea) at the stem, foxglove leaves are soft, gray-hairy, and toxic.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rumex+crispus",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Rumex+crispus"
+      ]
+    },
+    {
+      "id": "pineapple_weed",
+      "common_name": "Pineapple weed",
+      "scientific_name": "Matricaria discoidea",
+      "synonyms": [
+        "wild chamomile",
+        "disc mayweed"
+      ],
+      "edibility": "edible",
+      "edible_part": "Cone-shaped flower heads (no petals).",
+      "preparation": "Fresh or dried as a chamomile-like tea; sparingly raw as garnish.",
+      "season": "Late spring through summer.",
+      "habitat": "Compacted soil — paths, driveways, roadsides, farmyards.",
+      "range": "Ubiquitous across WA/OR/ID.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Chamomile — related, edible; scentless mayweed — bland but not toxic"
+      ],
+      "safety_caveat": "Crush a flower head — a true pineapple/chamomile smell confirms it. Aster-family allergy sufferers should be cautious. No deadly lookalike.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Matricaria+discoidea",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Matricaria+discoidea"
+      ]
+    },
+    {
+      "id": "yarrow",
+      "common_name": "Yarrow",
+      "scientific_name": "Achillea millefolium",
+      "synonyms": [
+        "milfoil",
+        "common yarrow"
+      ],
+      "edibility": "caution",
+      "edible_part": "Leaves and flowers — a bitter herb/tea, used in small amounts.",
+      "preparation": "Tiny amounts as a bitter tea or seasoning. Not a salad green.",
+      "season": "Leaves spring onward; flat white flower clusters summer.",
+      "habitat": "Meadows, roadsides, open slopes, lawns.",
+      "range": "Widespread across WA/OR/ID and BC.",
+      "toxic_lookalikes": [
+        "Poison hemlock / water hemlock (Conium/Cicuta) — DEADLY carrot-family umbels; a beginner can confuse the flat white flower clusters"
+      ],
+      "benign_lookalikes": [
+        "Wild carrot / Queen Anne's lace — carrot family, needs its own careful ID"
+      ],
+      "safety_caveat": "Marked caution: yarrow's flat-topped white flower cluster superficially resembles the DEADLY carrot-family umbels (hemlocks). Yarrow gives it away by its soft, feathery, finely-dissected fern-like leaves and aromatic smell, and it is NOT a hollow-stemmed umbellifer. Avoid in pregnancy; can cause photosensitivity/allergy. When in doubt about any white flat-flowered plant, do not eat.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Achillea+millefolium",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Achillea+millefolium"
+      ]
+    },
+    {
+      "id": "field_mint",
+      "common_name": "Field mint",
+      "scientific_name": "Mentha canadensis",
+      "synonyms": [
+        "wild mint",
+        "Canada mint",
+        "Mentha arvensis"
+      ],
+      "edibility": "edible",
+      "edible_part": "Leaves.",
+      "preparation": "Fresh or dried tea; seasoning.",
+      "season": "Summer.",
+      "habitat": "Wet ground — streambanks, ditches, lake edges, wet meadows.",
+      "range": "Widespread across WA/OR/ID and BC.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Other mints, self-heal — edible mint-family plants"
+      ],
+      "safety_caveat": "Confirm by the classic mint traits: square stem, opposite leaves, and a strong minty smell when crushed. No deadly mint-family lookalike in this habitat, but 'square stem + no mint smell' means it's not a mint — don't assume.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Mentha+canadensis",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Mentha+arvensis"
+      ]
+    },
+    {
+      "id": "cleavers",
+      "common_name": "Cleavers",
+      "scientific_name": "Galium aparine",
+      "synonyms": [
+        "goosegrass",
+        "sticky willy",
+        "bedstraw"
+      ],
+      "edibility": "edible-with-prep",
+      "edible_part": "Young shoots/leaves (cooked); dried tea.",
+      "preparation": "Cook young growth (the clinging hairs soften); or steep for tea. Older plants too fibrous/scratchy raw.",
+      "season": "Spring.",
+      "habitat": "Moist thickets, hedgerows, forest edges, gardens — sprawls and clings to clothing.",
+      "range": "Widespread across WA/OR/ID and BC.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Other bedstraws (Galium) — edible/harmless"
+      ],
+      "safety_caveat": "Unmistakable by its whorls of narrow leaves and Velcro-like clinging hairs on a square stem. Cook it — raw it's scratchy. No deadly lookalike.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Galium+aparine",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Galium+aparine"
+      ]
+    },
+    {
+      "id": "cats_ear",
+      "common_name": "Cat's ear (false dandelion)",
+      "scientific_name": "Hypochaeris radicata",
+      "synonyms": [
+        "false dandelion",
+        "flatweed"
+      ],
+      "edibility": "edible",
+      "edible_part": "Young basal leaves; roots.",
+      "preparation": "Young leaves raw or cooked (less bitter than dandelion); root roasted.",
+      "season": "Leaves spring; flowers summer.",
+      "habitat": "Lawns, roadsides, pastures, disturbed ground.",
+      "range": "Ubiquitous weed across WA/OR/ID.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Dandelion — edible; sow thistle — edible; all yellow-composite 'dandelion-like' weeds here are harmless"
+      ],
+      "safety_caveat": "One of the harmless 'dandelion-like' lawn composites — cat's ear has hairy, blunt-lobed leaves and branched flower stalks (true dandelion is hairless with a single hollow stalk). None of this group is dangerously toxic, but avoid herbicide-treated lawns.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Hypochaeris+radicata",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Hypochaeris+radicata"
+      ]
+    },
+    {
+      "id": "sow_thistle",
+      "common_name": "Common sow thistle",
+      "scientific_name": "Sonchus oleraceus",
+      "synonyms": [
+        "smooth sow thistle",
+        "hare's lettuce"
+      ],
+      "edibility": "edible",
+      "edible_part": "Young leaves and stems.",
+      "preparation": "Young leaves raw or cooked; older leaves cooked to reduce bitterness. Peel tough stems.",
+      "season": "Spring through summer.",
+      "habitat": "Gardens, waste ground, roadsides.",
+      "range": "Ubiquitous weed across WA/OR/ID.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Prickly lettuce, dandelion — edible composites with milky sap"
+      ],
+      "safety_caveat": "A soft-spined lettuce relative with milky sap; edges are only mildly prickly (unlike true thistles). No deadly lookalike among the milky-sapped composites. Avoid sprayed ground.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Sonchus+oleraceus",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Sonchus+oleraceus"
+      ]
+    },
+    {
+      "id": "burdock",
+      "common_name": "Common burdock",
+      "scientific_name": "Arctium minus",
+      "synonyms": [
+        "lesser burdock",
+        "gobo"
+      ],
+      "edibility": "edible-with-prep",
+      "edible_part": "First-year taproot; peeled young leaf stalks.",
+      "preparation": "Peel and cook the root (like the cultivated gobo); peel and cook young stalks. Dig first-year roots (rosette, no flower stalk yet).",
+      "season": "Root fall of year 1 or spring of year 2, before it bolts.",
+      "habitat": "Waste ground, roadsides, pastures, streambanks.",
+      "range": "Widespread weed across WA/OR/ID.",
+      "toxic_lookalikes": [
+        "Foxglove (Digitalis) rosette — TOXIC; both form big soft basal leaves in year one"
+      ],
+      "benign_lookalikes": [],
+      "safety_caveat": "IMPORTANT rosette warning: first-year burdock leaves resemble first-year FOXGLOVE (deadly heart toxin) and comfrey. Tell them apart by the underside — burdock leaves are woolly-white beneath with hollow leaf stalks; foxglove is gray-downy with a distinct leaf network and no hollow stalk. If unsure, do not dig. Burdock's later burrs are unmistakable but appear only in year two.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Arctium+minus",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Arctium+minus"
+      ]
+    },
+    {
+      "id": "shepherds_purse",
+      "common_name": "Shepherd's purse",
+      "scientific_name": "Capsella bursa-pastoris",
+      "synonyms": [
+        "shepherd's-purse"
+      ],
+      "edibility": "edible",
+      "edible_part": "Young leaves; peppery green seed pods.",
+      "preparation": "Young leaves raw or cooked; seedpods as a peppery seasoning.",
+      "season": "Cool seasons — spring and fall.",
+      "habitat": "Gardens, paths, waste ground.",
+      "range": "Ubiquitous weed across WA/OR/ID.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Other small mustards (bittercress) — edible, peppery"
+      ],
+      "safety_caveat": "ID by the distinctive flat heart-/purse-shaped seedpods along the stalk. A mustard-family plant with no deadly lookalike. Avoid in pregnancy (traditionally used to affect the uterus). Skip herbicide-treated ground.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Capsella+bursa-pastoris",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Capsella+bursa-pastoris"
+      ]
+    },
+    {
+      "id": "bittercress",
+      "common_name": "Little western bittercress",
+      "scientific_name": "Cardamine oligosperma",
+      "synonyms": [
+        "bittercress",
+        "shotweed",
+        "hairy bittercress-like"
+      ],
+      "edibility": "edible",
+      "edible_part": "Whole young rosette — leaves, stems, flowers.",
+      "preparation": "Raw as a peppery cress; wilts fast, best fresh.",
+      "season": "Cool seasons — abundant early spring.",
+      "habitat": "Gardens, pots, moist disturbed ground, streambanks.",
+      "range": "Native and weedy across the PNW.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Watercress, other Cardamine — edible mustard-family cresses"
+      ],
+      "safety_caveat": "A peppery native mustard cress; four-petaled white flowers and exploding seedpods confirm the mustard family. No deadly lookalike. (Unlike watercress, it grows on land, so it avoids the water-hemlock-adjacent aquatic risk.)",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Cardamine+oligosperma",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Cardamine+oligosperma"
+      ]
+    },
+    {
+      "id": "chicory",
+      "common_name": "Chicory",
+      "scientific_name": "Cichorium intybus",
+      "synonyms": [
+        "blue sailors",
+        "coffeeweed"
+      ],
+      "edibility": "edible",
+      "edible_part": "Young leaves; roasted root (coffee substitute); flowers.",
+      "preparation": "Young leaves raw or cooked (bitter); root roasted and ground for a coffee-like drink.",
+      "season": "Leaves spring; sky-blue flowers summer; root any time.",
+      "habitat": "Roadsides, fields, waste ground.",
+      "range": "Widespread across WA/OR/ID.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Dandelion, cat's ear — edible bitter composites"
+      ],
+      "safety_caveat": "Distinctive sky-blue ray flowers on a tough wiry stem, milky sap. No deadly lookalike. Bitter — cook or blanch the greens.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Cichorium+intybus",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Cichorium+intybus"
+      ]
+    },
+    {
+      "id": "self_heal",
+      "common_name": "Self-heal",
+      "scientific_name": "Prunella vulgaris",
+      "synonyms": [
+        "heal-all",
+        "woundwort"
+      ],
+      "edibility": "edible",
+      "edible_part": "Leaves and flowers.",
+      "preparation": "Young leaves raw or cooked; tea. Mild.",
+      "season": "Spring through summer.",
+      "habitat": "Lawns, meadows, forest edges, trailsides.",
+      "range": "Widespread across WA/OR/ID and BC.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Other mint-family herbs — self-heal is mild, not minty"
+      ],
+      "safety_caveat": "A mint-family herb (square stem, opposite leaves) with a squarish purple flower head. Mild and safe; no deadly lookalike.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Prunella+vulgaris",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Prunella+vulgaris"
+      ]
+    },
+    {
+      "id": "western_spring_beauty",
+      "common_name": "Western spring beauty",
+      "scientific_name": "Claytonia lanceolata",
+      "synonyms": [
+        "mountain potato",
+        "spring beauty corm"
+      ],
+      "edibility": "edible",
+      "edible_part": "Corm (small underground tuber); leaves and flowers.",
+      "preparation": "Corms cooked like a small potato; greens raw or cooked.",
+      "season": "Blooms early spring as snow melts; corms dug then.",
+      "habitat": "Moist montane to subalpine meadows and open slopes, often near melting snow.",
+      "range": "Mountains of WA/OR/ID and BC, chiefly higher elevations.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Miner's lettuce & Pacific spring beauty (Claytonia) — edible relatives"
+      ],
+      "safety_caveat": "A Claytonia like the already-listed miner's lettuce — the genus is safe. Dig sparingly; corms are small and slow to regrow, and alpine meadows are easily damaged.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Claytonia+lanceolata",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Claytonia+lanceolata"
+      ]
+    },
+    {
+      "id": "bigleaf_maple_flowers",
+      "common_name": "Bigleaf maple (flowers & sap)",
+      "scientific_name": "Acer macrophyllum",
+      "synonyms": [
+        "Oregon maple",
+        "broadleaf maple"
+      ],
+      "edibility": "edible",
+      "edible_part": "Flower clusters (spring); sap (tapped in late winter).",
+      "preparation": "Flowers raw or battered/cooked; sap boiled down to syrup (lower sugar than sugar maple).",
+      "season": "Flowers early spring; sap in cold late-winter freeze/thaw spells.",
+      "habitat": "Lowland moist forest, streambanks; huge palmate leaves, often moss-draped.",
+      "range": "West of the Cascades in WA/OR and coastal BC.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [],
+      "safety_caveat": "The enormous (to 30 cm) palmate leaves make the tree unmistakable. Flowers and sap are the food; no deadly lookalike. (Note: this is a maple, unrelated to the toxic maple-leaf-shaped BANEBERRY herb — one is a tree, the other a soft forest herb with a berry cluster.)",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Acer+macrophyllum",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Acer+macrophyllum"
+      ]
+    },
+    {
+      "id": "wild_ginger",
+      "common_name": "Western wild ginger",
+      "scientific_name": "Asarum caudatum",
+      "synonyms": [
+        "long-tailed wild ginger"
+      ],
+      "edibility": "caution",
+      "edible_part": "Rhizome/leaf, historically used as a ginger-like flavoring — in tiny amounts only.",
+      "preparation": "Traditionally a trace flavoring/tea. Modern guidance: minimize or avoid.",
+      "season": "Evergreen; rhizome year-round.",
+      "habitat": "Deep shade of moist conifer forest; heart-shaped evergreen leaves forming mats, hidden brown-red flowers at ground level.",
+      "range": "West of the Cascades in WA/OR and coastal BC; also N. Idaho.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [],
+      "safety_caveat": "Not true ginger. It belongs to the birthwort family and contains ARISTOLOCHIC ACID, which is nephrotoxic and a recognized carcinogen; the FDA and Health Canada warn against consuming wild ginger. Marked caution and included mainly so foragers know NOT to treat it as a safe kitchen ginger. Enjoy the smell, skip the ingestion.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Asarum+caudatum",
+        "https://honest-food.net/wild-ginger-edible-toxic/"
+      ]
+    },
+    {
+      "id": "red_clover",
+      "common_name": "Red clover",
+      "scientific_name": "Trifolium pratense",
+      "synonyms": [
+        "clover"
+      ],
+      "edibility": "edible",
+      "edible_part": "Flower heads and young leaves.",
+      "preparation": "Flowers raw in small amounts or dried for tea; leaves cooked. Best in moderation.",
+      "season": "Late spring through summer.",
+      "habitat": "Fields, roadsides, lawns, pastures.",
+      "range": "Widespread across WA/OR/ID.",
+      "toxic_lookalikes": [],
+      "benign_lookalikes": [
+        "Springbank clover & other true clovers (Trifolium) — edible; oxalis 'clover' is a different, sour but edible plant"
+      ],
+      "safety_caveat": "A true clover (three leaflets, round pink-purple flower head). No deadly lookalike. Eat in moderation — large amounts of raw clover can cause bloating; dried/cooked is easier to digest.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Trifolium+pratense",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Trifolium+pratense"
+      ]
     }
   ],
-
   "toxic_reference": [
     {
       "id": "red_baneberry",
@@ -766,13 +1915,20 @@
       "toxin": "Ranunculin → protoanemonin (the buttercup toxin), most concentrated in roots/berries.",
       "why_dangerous": "Burning mouth/throat, severe GI inflammation, vomiting, dizziness, irregular pulse. Poisonous, especially to children. Honesty flag: NO confirmed human fatalities from A. rubra in North America (documented fatalities are the European A. spicata); bitter taste limits intake. State 'poisonous — do not eat' without asserting a hard lethal dose.",
       "key_id": "Soft herbaceous perennial (NOT woody), 40–80 cm; large 2–3-ternate sharply toothed maple-like compound leaves; white flowers in ONE dense terminal raceme; glossy smooth berries in ONE upright cluster, usually red (a white-fruited form exists — color not reliable); diagnostic: each berry has a dark dot/'eye' (stigma scar).",
-      "confused_with": ["Red huckleberry (Vaccinium parvifolium)", "other red forest fruits"],
+      "confused_with": [
+        "Red huckleberry (Vaccinium parvifolium)",
+        "other red forest fruits"
+      ],
       "how_to_tell_apart": "Huckleberry is a woody shrub with dull berries borne singly along the branches and no eye; baneberry is a soft leafy herb with glossy berries in one upright cluster, each with a dark eye.",
       "do_not_confuse": "Glossy red (or white) berries in a single upright cluster atop a soft leafy plant, each with a dark eye = BANEBERRY.",
       "habitat": "Moist shaded woods, streambanks, riparian; low to subalpine.",
       "range": "Native and widespread across WA/OR/ID/S. BC.",
       "antidote": "None specific; supportive care.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Actaea+rubra", "https://research.fs.usda.gov/feis/species-reviews/actrub", "https://poisonousplants.ansci.cornell.edu/toxicagents/ranunculoside.html"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Actaea+rubra",
+        "https://research.fs.usda.gov/feis/species-reviews/actrub",
+        "https://poisonousplants.ansci.cornell.edu/toxicagents/ranunculoside.html"
+      ]
     },
     {
       "id": "western_water_hemlock",
@@ -782,13 +1938,23 @@
       "toxin": "Cicutoxin (C17 polyacetylene), concentrated in roots/tubers (most toxic in early spring), present in all parts. One of the most violently toxic plants in North America.",
       "why_dangerous": "GABA-A antagonist: violent vomiting → grand mal seizures / status epilepticus → death by respiratory failure within ~15 min to a few hours. No antidote (supportive care + benzodiazepines). A small piece of root can kill an adult.",
       "key_id": "Most reliable: CHAMBERED rootstock — sliced lengthwise the tuberous base shows horizontal internal chambers with cross-partitions, exuding yellowish oily liquid (edible carrot-family roots are solid, never chambered). Secondary: lateral leaf veins end in the notches between teeth, not at tooth tips (needs a hand lens, unreliable on young growth, never a 'safe' test). Leaves 1–3x pinnately compound, sharply serrate; stout hollow hairless stem; white compound umbels; 0.5–2 m.",
-      "confused_with": ["Blue/red elderberry", "Water parsnip (Sium suave)", "Pacific water parsley (Oenanthe sarmentosa, itself toxic)", "wild carrot", "cow parsnip"],
+      "confused_with": [
+        "Blue/red elderberry",
+        "Water parsnip (Sium suave)",
+        "Pacific water parsley (Oenanthe sarmentosa, itself toxic)",
+        "wild carrot",
+        "cow parsnip"
+      ],
       "how_to_tell_apart": "Never eat the root of any white-flowered wetland carrot-family plant. Elderberry is a woody shrub with opposite leaves and berries; water hemlock is herbaceous with alternate divided leaves and dry seeds. Purple stem mottling belongs to Conium (poison hemlock), NOT Cicuta.",
       "do_not_confuse": "A sliced root with hollow horizontal chambers and oily yellow fluid = water hemlock; a thumbnail-sized piece can kill; no antidote.",
       "habitat": "Obligate wetland — wet meadows, marshes, streambanks, ditches, pond margins, wet pasture.",
       "range": "Native throughout WA/OR/ID/S. BC. (Allied C. maculata var. angustifolia east of the Cascades — treat as one deadly pair.)",
       "antidote": "None; benzodiazepines for seizures + supportive care.",
-      "source": ["https://www.ars.usda.gov/pacific-west-area/logan-ut/poisonous-plant-research/docs/water-hemlock-cicuta-douglasii/", "https://hortsense.cahnrs.wsu.edu/fact-sheet/weeds-waterhemlock-western-cicuta-douglasii/", "https://pubmed.ncbi.nlm.nih.gov/26415905/"]
+      "source": [
+        "https://www.ars.usda.gov/pacific-west-area/logan-ut/poisonous-plant-research/docs/water-hemlock-cicuta-douglasii/",
+        "https://hortsense.cahnrs.wsu.edu/fact-sheet/weeds-waterhemlock-western-cicuta-douglasii/",
+        "https://pubmed.ncbi.nlm.nih.gov/26415905/"
+      ]
     },
     {
       "id": "poison_hemlock",
@@ -798,30 +1964,53 @@
       "toxin": "Piperidine alkaloids — coniine and γ-coniceine (dominant in young plants). All parts toxic, including dried; seeds/roots most potent.",
       "why_dangerous": "Curare-like neuromuscular block → ascending paralysis → respiratory arrest (the 'death of Socrates'), mind clear until late. A small amount can be lethal.",
       "key_id": "Most reliable: smooth, completely hairless, hollow stem with purple/red/maroon blotches and streaks at all stages. Strong unpleasant musty/'mousy' odor when crushed (do not taste). Bright-green fern-like 3–4x pinnately divided leaves; white compound umbels; biennial, year-2 stalk often 6–10 ft.",
-      "confused_with": ["Wild carrot / Queen Anne's lace (Daucus carota)", "parsley", "cilantro", "anise", "fennel", "dill", "parsnip", "cow parsnip"],
+      "confused_with": [
+        "Wild carrot / Queen Anne's lace (Daucus carota)",
+        "parsley",
+        "cilantro",
+        "anise",
+        "fennel",
+        "dill",
+        "parsnip",
+        "cow parsnip"
+      ],
       "how_to_tell_apart": "Queen Anne's lace has a HAIRY stem, no purple blotches, is 1–3 ft, and smells of carrot. Poison hemlock has a hairless purple-blotched stem and a musty smell. No safe taste test. (Distinct from water hemlock: coniine/paralysis vs cicutoxin/seizures.)",
       "do_not_confuse": "A lacy white-flowered 'wild carrot' with a smooth hairless stem bearing purple blotches/streaks = POISON HEMLOCK.",
       "habitat": "Introduced; common and widespread — roadsides, ditches, canals, fence lines, waste/disturbed ground, streambanks; rich moist soil.",
       "range": "Class B noxious weed in WA and OR; regulated in ID/BC. Widespread in the PNW.",
       "antidote": "None specific; ventilatory/supportive care.",
-      "source": ["https://www.nwcb.wa.gov/weeds/poison-hemlock", "https://hortsense.cahnrs.wsu.edu/fact-sheet/weeds-poison-hemlock-conium-maculatum/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6150177/"]
+      "source": [
+        "https://www.nwcb.wa.gov/weeds/poison-hemlock",
+        "https://hortsense.cahnrs.wsu.edu/fact-sheet/weeds-poison-hemlock-conium-maculatum/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6150177/"
+      ]
     },
     {
       "id": "death_camas",
       "common_name": "Death camas",
       "scientific_name": "Toxicoscordion venenosum",
-      "synonyms": ["Zigadenus venenosus"],
+      "synonyms": [
+        "Zigadenus venenosus"
+      ],
       "severity": "deadly",
       "toxin": "Steroidal alkaloids (chiefly zygacine) throughout bulb/foliage/pollen/nectar/seed. Toxins survive cooking and drying — cooking does NOT detoxify.",
       "why_dangerous": "Holds sodium channels open → hypotension, bradycardia, cardiovascular collapse, GI + neuromuscular effects; symptoms 1–8 hr, can progress to convulsions, coma, death. No antidote. A small number of bulbs can be fatal. A 2024 case poisoned 7 family members who foraged it as wild onions.",
       "key_id": "Most reliable: flower color creamy/greenish-white — NEVER blue/purple. Bulb resembles an onion but has NO onion/garlic odor. Small 6-tepaled flowers in a raceme/panicle, blooms April–June; basal grass-like V-keeled linear leaves.",
-      "confused_with": ["Blue camas (Camassia quamash, C. leichtlinii) — edible", "Wild onion (Allium spp.)"],
+      "confused_with": [
+        "Blue camas (Camassia quamash, C. leichtlinii) — edible",
+        "Wild onion (Allium spp.)"
+      ],
       "how_to_tell_apart": "Edible camas has BLUE/blue-purple flowers; death camas has creamy/white flowers — and their bulbs are essentially identical out of flower, so harvest blue camas ONLY in bloom and discard anything not clearly blue. The 'no onion smell' bulb test is a SECONDARY check, not foolproof (leaves can smell oniony; handling real onions can mask it) — flower color is the reliable rule.",
       "do_not_confuse": "Never harvest camas bulbs out of flower; harvest only in bloom and discard every plant whose flowers are not clearly BLUE/PURPLE. A grass-like 'wild onion' bulb with no onion smell may be deadly death camas.",
       "habitat": "Open sunny meadows, prairies, grasslands, balds, shrub-steppe, ponderosa openings; frequently grows alongside blue camas.",
       "range": "Throughout WA/OR/ID/S. BC.",
       "antidote": "None; supportive care (atropine for bradycardia, pressors for hypotension).",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Toxicoscordion+venenosum", "https://extension.oregonstate.edu/catalog/pub/pnw104", "https://www.blm.gov/sites/blm.gov/files/tablerocks_deadlytwins_camas.pdf", "https://pubmed.ncbi.nlm.nih.gov/39472268/"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Toxicoscordion+venenosum",
+        "https://extension.oregonstate.edu/catalog/pub/pnw104",
+        "https://www.blm.gov/sites/blm.gov/files/tablerocks_deadlytwins_camas.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/39472268/"
+      ]
     },
     {
       "id": "foxglove",
@@ -831,30 +2020,49 @@
       "toxin": "Cardiac (cardenolide) glycosides — chiefly digitoxin. All parts toxic at every stage, including the first-year rosette.",
       "why_dangerous": "Inhibit Na+/K+-ATPase → arrhythmias, bradycardia, AV/heart block, hyperkalemia; death from ventricular fibrillation/asystole. Signs: vomiting, weakness, visual disturbance (yellow-green halos). Small leaf amounts (e.g., as 'tea') have killed. A hospital antidote exists (digoxin-specific Fab / DigiFab).",
       "key_id": "Second-year (diagnostic): tall unbranched ONE-SIDED raceme of large tubular/bell-shaped pendulous pink-purple (sometimes white) flowers with a conspicuously SPOTTED throat; blooms May–Aug. First-year rosette (the confusion stage): soft, downy, gray-green lance/egg-shaped leaves, finely toothed/scalloped, with prominent quilted impressed veins and a hairy whitish underside. Biennial, 2–6 ft in flower.",
-      "confused_with": ["Comfrey (Symphytum officinale) — the classic deadly swap", "borage", "mullein", "plantain", "leafy greens"],
+      "confused_with": [
+        "Comfrey (Symphytum officinale) — the classic deadly swap",
+        "borage",
+        "mullein",
+        "plantain",
+        "leafy greens"
+      ],
       "how_to_tell_apart": "Foxglove leaves are finely TOOTHED/scalloped; comfrey leaves are smooth/untoothed (entire) with coarse bristly hairs and leaves running down the stem. The year-1 rosette has no flowers — exactly when it is confused with comfrey — yet is loaded with lethal cardiac glycosides.",
       "do_not_confuse": "Never gather, brew, or eat foxglove leaves as comfrey (or borage/greens). Reliable distinction: foxglove leaves are toothed/scalloped; comfrey leaves are smooth-edged.",
       "habitat": "Introduced, widely naturalized/invasive — roadsides, logged/clearcut areas, forest edges/clearings, fields, disturbed ground.",
       "range": "Abundant in WA & OR chiefly west of the Cascade crest and coastal/SW BC. In ID present but scattered/localized (confidence MODERATE).",
       "antidote": "Digoxin-specific antibody fragments (DigiFab) in hospital; supportive care.",
-      "source": ["http://poisonousplants.ansci.cornell.edu/digitalis.html", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4938686/", "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Digitalis+purpurea"]
+      "source": [
+        "http://poisonousplants.ansci.cornell.edu/digitalis.html",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4938686/",
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Digitalis+purpurea"
+      ]
     },
     {
       "id": "false_hellebore",
       "common_name": "False hellebore / corn lily",
       "scientific_name": "Veratrum viride",
-      "synonyms": ["Veratrum eschscholtzianum (western variety)"],
+      "synonyms": [
+        "Veratrum eschscholtzianum (western variety)"
+      ],
       "severity": "deadly",
       "toxin": "Steroidal Veratrum alkaloids (veratridine, jervine, veratramine, cyclopamine) — cardiotoxic (hypotension + bradycardia). Whole plant including young shoots; roots/rhizomes most toxic.",
       "why_dangerous": "Severe poisoning from even a small amount (documented onset after a single leaf). Foragers are poisoned by mistaking young emerging shoots for edible greens. No specific antidote.",
       "key_id": "Tall (1–2 m); large broad strongly pleated/ribbed leaves with prominent parallel veins (corn-like), bases clasping an erect leafy stem, alternate up the stalk; yellow-green flowers in branched clusters.",
-      "confused_with": ["Young skunk cabbage shoots", "generic young 'wild greens'", "wild leek/ramps (mainly an eastern-US vector)"],
+      "confused_with": [
+        "Young skunk cabbage shoots",
+        "generic young 'wild greens'",
+        "wild leek/ramps (mainly an eastern-US vector)"
+      ],
       "how_to_tell_apart": "vs skunk cabbage — Veratrum has pleated parallel-veined leaves clasping a leafy erect stem; skunk cabbage has broadly oval netted-vein leaves arising only from the base. vs ramps/Allium — Allium smells of onion/garlic; Veratrum has no allium odor.",
       "do_not_confuse": "If a 'wild green' has pleated, parallel-veined leaves clasping an upright stalk and no onion smell, it is false hellebore — do not eat it.",
       "habitat": "Moist meadows, streambanks, seeps, moist woodlands; lowlands to subalpine.",
       "range": "AK to CA, east to N. Rockies; widespread in WA. WA/OR/ID/BC HIGH.",
       "antidote": "No specific antidote — supportive care; atropine for symptomatic bradycardia; vasopressors for hypotension.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Veratrum%20viride", "https://extension.usu.edu/rangeplants/forbs-herbaceous/false-hellebore"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Veratrum%20viride",
+        "https://extension.usu.edu/rangeplants/forbs-herbaceous/false-hellebore"
+      ]
     },
     {
       "id": "skunk_cabbage",
@@ -864,13 +2072,19 @@
       "toxin": "Calcium oxalate raphides (needle crystals) throughout the plant.",
       "why_dangerous": "Eaten raw, raphides cause intense burning of the mouth/throat/esophagus, oral/pharyngeal irritation, possible throat swelling, and GI irritation. Airway swelling is the serious concern.",
       "key_id": "Early-spring large bright-yellow hooded spathe (~12–20 in) around a fleshy spike; very large broadly elliptical basal leaves in a rosette; skunky odor (mild in the western species — do not over-rely on smell).",
-      "confused_with": ["Edible wild greens", "false hellebore (Veratrum)"],
+      "confused_with": [
+        "Edible wild greens",
+        "false hellebore (Veratrum)"
+      ],
       "how_to_tell_apart": "Skunk cabbage has broadly oval NETTED-vein leaves from the base only, a bright-yellow spathe, and a skunky smell; Veratrum has pleated PARALLEL-veined leaves clasping an upright leafy stalk.",
       "do_not_confuse": "A wetland plant with a bright-yellow hood (spathe), skunky odor, and big basal netted-vein leaves is skunk cabbage — toxic raw, not a salad green.",
       "habitat": "Swamps, marshes, forested wetlands, bog margins, seeps; sea level to mid-elevation.",
       "range": "SE Alaska through BC into NW California; abundant west of the Cascades. HIGH for WA/OR/coastal S. BC; lower for N. Idaho margins.",
       "antidote": "No specific antidote — rinse mouth, cool fluids/demulcents, monitor for airway swelling; emergency care if breathing difficulty.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Lysichiton%20americanus", "https://botanicgardens.uw.edu"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Lysichiton%20americanus",
+        "https://botanicgardens.uw.edu"
+      ]
     },
     {
       "id": "bittersweet_nightshade",
@@ -880,13 +2094,18 @@
       "toxin": "Steroidal glycoalkaloids — solanine (highest in unripe green berries + foliage), solasodine, dulcamarine. Ripe red berries are less toxic but still not safe.",
       "why_dangerous": "GI effects (nausea, vomiting, pain, diarrhea) plus neurological effects (dizziness, drowsiness, confusion, dilated pupils). The bright red berries attract young children — the primary at-risk group.",
       "key_id": "Trailing/climbing vine to ~10 ft; star-shaped purple/violet flowers with a forward-pointing yellow cone of fused stamens; egg-shaped berries ripening green → orange → glossy red in drooping clusters; dark arrowhead leaves with small basal lobes; foul smell when crushed.",
-      "confused_with": ["Not a major edible mimic — risk is that shiny red berries look candy-like to children"],
+      "confused_with": [
+        "Not a major edible mimic — risk is that shiny red berries look candy-like to children"
+      ],
       "how_to_tell_apart": "The purple flower with a protruding yellow 'beak' and drooping red berry clusters on a woody vine match no common edible.",
       "do_not_confuse": "Do not let children pick the shiny red berries — they are toxic, not a wild edible.",
       "habitat": "Moist disturbed sites, streambanks, wetland edges, hedgerows, gardens, roadsides, shaded thickets.",
       "range": "Introduced (Eurasian); widespread and common throughout the PNW.",
       "antidote": "No specific antidote — supportive care; poison control 1-800-222-1222.",
-      "source": ["https://research.fs.usda.gov/feis/species-reviews/soldul", "https://hortsense.cahnrs.wsu.edu/fact-sheet/weeds-bittersweet-nightshade-solanum-dulcamara/"]
+      "source": [
+        "https://research.fs.usda.gov/feis/species-reviews/soldul",
+        "https://hortsense.cahnrs.wsu.edu/fact-sheet/weeds-bittersweet-nightshade-solanum-dulcamara/"
+      ]
     },
     {
       "id": "deadly_nightshade_belladonna",
@@ -896,13 +2115,18 @@
       "toxin": "Tropane alkaloids — atropine, scopolamine, hyoscyamine — throughout the plant (roots most concentrated).",
       "why_dangerous": "Potent anticholinergic — dilated pupils, dry flushed skin, tachycardia, fever, CNS confusion/hallucinations/delirium/seizures; severe cases coma/respiratory failure/death. The sweet shiny black berries are especially dangerous to children — a small number can be fatal.",
       "key_id": "Tall bushy perennial; drooping bell-shaped flowers dull reddish/brownish-purple; SINGLE shiny black berries (not tight clusters) seated in a persistent green 5-pointed star calyx; ovate leaves in unequal pairs.",
-      "confused_with": ["Black berries mistaken for blueberries/huckleberries — primary lethal risk, especially for children"],
+      "confused_with": [
+        "Black berries mistaken for blueberries/huckleberries — primary lethal risk, especially for children"
+      ],
       "how_to_tell_apart": "Belladonna berries are borne singly (not in grape-like clusters or on blueberry shrubs) in a green star calyx, on a tall bushy herb with brownish-purple bell flowers.",
       "do_not_confuse": "Never mistake the single shiny black berries for blueberries — a small amount can be fatal to a child.",
       "habitat": "Disturbed ground, dumps, quarries, waste sites, roadsides, shaded calcareous soils; mostly a garden/medicinal escape.",
       "range": "FLAG — uncommon/rare in Cascadia (scattered naturalized escapes). A reported 'deadly nightshade' here is statistically far more likely to be misidentified bittersweet nightshade.",
       "antidote": "Physostigmine for severe anticholinergic toxicity (used cautiously); otherwise supportive — activated charcoal, benzodiazepines, ICU monitoring. Poison control 1-800-222-1222.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Atropa+belladonna", "https://plants.ces.ncsu.edu/plants/atropa-bella-donna/"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Atropa+belladonna",
+        "https://plants.ces.ncsu.edu/plants/atropa-bella-donna/"
+      ]
     },
     {
       "id": "snowberry",
@@ -912,13 +2136,18 @@
       "toxin": "Uncertain/poorly characterized — reported saponins, possibly isoquinoline alkaloids and/or calcium oxalate. Toxin attribution is LOW confidence; 'do not eat' is HIGH confidence.",
       "why_dangerous": "White berries are mildly toxic — nausea, vomiting, dizziness, especially in quantity; a concern for children drawn to the conspicuous white winter-persistent berries.",
       "key_id": "Native deciduous shrub (~1–2 m) with wiry arching branches; round waxy SNOW-WHITE berries 8–12 mm in clusters persisting into winter; small pinkish bell flowers; small opposite oval leaves.",
-      "confused_with": ["No good edible white-berry lookalike — there are essentially no common edible pure-white PNW berries; the risk is curiosity-eating"],
+      "confused_with": [
+        "No good edible white-berry lookalike — there are essentially no common edible pure-white PNW berries; the risk is curiosity-eating"
+      ],
       "how_to_tell_apart": "Opaque waxy pure-white round berries on a wiry native shrub with paired leaves and pinkish bell flowers are diagnostic.",
       "do_not_confuse": "Pure-white berries are not a wild edible — snowberries cause stomach upset and should never be eaten.",
       "habitat": "Woodlands, forest edges, streambanks, thickets; low to mid elevation.",
       "range": "PNW native and very common — SE Alaska to S. California, east to the Rockies; widespread WA/OR/ID/BC both sides of the crest.",
       "antidote": "No specific antidote — supportive care for GI upset; poison control if a child ingests.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Symphoricarpos+albus", "https://www.nps.gov/articles/000/common-snowberry.htm"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Symphoricarpos+albus",
+        "https://www.nps.gov/articles/000/common-snowberry.htm"
+      ]
     },
     {
       "id": "yellow_flag_iris",
@@ -928,47 +2157,70 @@
       "toxin": "Irritant glycosides + resinous compounds, highest in the rhizomes.",
       "why_dangerous": "GI gastroenteritis (nausea, vomiting, pain, diarrhea); sap/resins cause contact dermatitis (agencies advise gloves/long sleeves). Effects are irritant/purgative rather than typically fatal (human lethal data not well established — qualitative).",
       "key_id": "Stiff erect sword-shaped flat leaves (blue-green) with a raised midrib, overlapping in a flat basal fan; showy yellow flowers (May–July); 3-/6-angled seed capsules with corky floating seeds; thick fleshy mat-forming rhizomes.",
-      "confused_with": ["Common cattail (especially before flowering)", "sweet flag (Acorus)"],
+      "confused_with": [
+        "Common cattail (especially before flowering)",
+        "sweet flag (Acorus)"
+      ],
       "how_to_tell_apart": "vs cattail — iris leaf is flat in one plane with a midrib and a flat basal fan, often pink/red-tinged at base; cattail leaf is thicker, D-shaped/spongy, wraps a round stalk, with no fan and no reddish base. vs Acorus — Acorus is strongly aromatic when crushed; iris is not.",
       "do_not_confuse": "Before it flowers, the iris's sword-leaf fan mimics non-flowering cattail — never ID cattail by leaves alone, because the toxic iris rhizome is exactly the part most likely mistaken for the edible cattail rhizome.",
       "habitat": "Wetlands, lake/pond margins, irrigation ditches, slow streams, marsh/mud.",
       "range": "Eurasian; introduced and invasive in the PNW; WA both sides (more common west), BC to CA, east to ID/MT. Washington Class C noxious weed.",
       "antidote": "No specific antidote — supportive/symptomatic; wash skin; poison control 1-800-222-1222.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Iris+pseudacorus", "https://www.nwcb.wa.gov/weeds/yellow-flag-iris"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Iris+pseudacorus",
+        "https://www.nwcb.wa.gov/weeds/yellow-flag-iris"
+      ]
     },
     {
       "id": "tall_larkspur",
       "common_name": "Tall larkspur",
       "scientific_name": "Delphinium glaucum",
-      "synonyms": ["Delphinium spp. (genus-level; also D. occidentale, low larkspurs)"],
+      "synonyms": [
+        "Delphinium spp. (genus-level; also D. occidentale, low larkspurs)"
+      ],
       "severity": "deadly",
       "toxin": "Norditerpenoid alkaloids — highly toxic MSAL-type (methyllycaconitine) and MDL-type. Mechanism: competitive blockade of nicotinic ACh receptors → neuromuscular paralysis.",
       "why_dangerous": "Leading plant cause of cattle death on western US rangelands; also toxic to humans (rare but documented, can be fatal — GI irritation, neuromuscular blockade, cardiotoxicity). All parts toxic; new growth and seeds carry the highest alkaloid load.",
       "key_id": "Tall (1–2 m) stout glabrous glaucous perennial with hollow stems; palmately divided leaves; an elongate raceme of deep blue-purple flowers; the upper sepal has a backward-projecting SPUR.",
-      "confused_with": ["Monkshood (Aconitum — close deadly relative)", "young palmate leaves vs other broad-leaved forbs"],
+      "confused_with": [
+        "Monkshood (Aconitum — close deadly relative)",
+        "young palmate leaves vs other broad-leaved forbs"
+      ],
       "how_to_tell_apart": "Larkspur flower has a SPUR; monkshood has a HOOD/helmet (no spur). When not flowering, larkspur stems are hollow. Leaf-only ID is unreliable.",
       "do_not_confuse": "The spurred blue flower (larkspur) and the hooded blue flower (monkshood) are distinct but BOTH deadly — never treat either as safe.",
       "habitat": "Mountain meadows, wet thickets, bogs, streambanks, conifer-forest openings; middle elevations.",
       "range": "Native PNW mountains; D. glaucum both sides of the crest in WA; AK to CA, east to the Rockies — WA, OR, ID, S. BC.",
       "antidote": "No specific human antidote — supportive/respiratory care.",
-      "source": ["https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Delphinium+glaucum", "https://www.ars.usda.gov/pacific-west-area/logan-ut/poisonous-plant-research/"]
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Delphinium+glaucum",
+        "https://www.ars.usda.gov/pacific-west-area/logan-ut/poisonous-plant-research/"
+      ]
     },
     {
       "id": "tansy_ragwort",
       "common_name": "Tansy ragwort",
       "scientific_name": "Jacobaea vulgaris",
-      "synonyms": ["Senecio jacobaea"],
+      "synonyms": [
+        "Senecio jacobaea"
+      ],
       "severity": "toxic",
       "toxin": "Pyrrolizidine alkaloids (jacobine, senecionine) — bioactivated in the liver to reactive pyrroles → cumulative, irreversible liver damage.",
       "why_dangerous": "Repeated small doses cause fatal liver failure (cumulative — there is no recovery threshold). PAs contaminate the food chain — documented in honey and milk (a human exposure route). All parts toxic; highest in flowers.",
       "key_id": "Biennial; first-year rosette of dark green ruffled basal leaves; second-year stems to ~4 ft; flat-topped clusters of yellow daisy-like heads (typically 13 ray florets); twice-divided deeply lobed ragged leaves.",
-      "confused_with": ["Common tansy (Tanacetum vulgare) — the classic name swap", "St. John's-wort", "native butterweed"],
+      "confused_with": [
+        "Common tansy (Tanacetum vulgare) — the classic name swap",
+        "St. John's-wort",
+        "native butterweed"
+      ],
       "how_to_tell_apart": "Common tansy has button-like RAYLESS yellow heads; ragwort has obvious ray florets ('petals'). St. John's-wort has 5 petals (not a composite).",
       "do_not_confuse": "Tansy ragwort's daisy-like RAYED yellow heads are not common tansy's rayless yellow buttons — the names are swapped constantly; ragwort is the cumulative liver poison (common tansy is also toxic).",
       "habitat": "Open disturbed ground — roadsides, pastures, fields, cleared/logged land.",
       "range": "Introduced Eurasian invasive; widespread PNW, most common west of the Cascades; present in eastern WA and S. BC. Washington Class B noxious weed.",
       "antidote": "None — liver damage is irreversible/cumulative; supportive care only; prognosis poor once clinical signs appear.",
-      "source": ["https://www.nwcb.wa.gov/weeds/tansy-ragwort", "https://www.merckvetmanual.com/toxicology/pyrrolizidine-alkaloidosis/pyrrolizidine-alkaloidosis-in-animals"]
+      "source": [
+        "https://www.nwcb.wa.gov/weeds/tansy-ragwort",
+        "https://www.merckvetmanual.com/toxicology/pyrrolizidine-alkaloidosis/pyrrolizidine-alkaloidosis-in-animals"
+      ]
     },
     {
       "id": "lily_of_the_valley",
@@ -978,13 +2230,417 @@
       "toxin": "Cardiac glycosides (chiefly convallatoxin) + saponins — inhibit myocardial Na+/K+-ATPase (same class as digoxin/foxglove/oleander).",
       "why_dangerous": "Cardiotoxic — nausea, vomiting, diarrhea, then bradycardia/arrhythmias, potential cardiac arrest. All parts poisonous including leaves, flowers, roots, and the red-orange berries; toxins even leach into cut-flower vase water. (Serious human poisoning is somewhat uncommon because the glycosides are poorly absorbed orally, but ingestion is a medical emergency.)",
       "key_id": "Low perennial (~18–30 cm); typically two paired broad elliptical leaves with parallel/arching veins; an arching one-sided raceme of small white nodding fragrant bell flowers; a red-orange berry (6–12 mm) in late summer.",
-      "confused_with": ["Wild garlic / ramps (Allium ursinum) and wild onion greens before flowering — a documented serious/fatal poisoning vector"],
+      "confused_with": [
+        "Wild garlic / ramps (Allium ursinum) and wild onion greens before flowering — a documented serious/fatal poisoning vector"
+      ],
       "how_to_tell_apart": "SMELL — wild garlic/ramps smell strongly of onion/garlic when crushed; lily-of-the-valley has NO onion/garlic odor. Allium leaves are on individual stalks; lily-of-the-valley leaves emerge paired from a basal sheath.",
       "do_not_confuse": "Lily-of-the-valley's odorless paired leaves are easily mistaken for onion-smelling wild garlic/ramps, and eating them can be fatal — if the crushed leaf has no onion/garlic smell, never eat it.",
       "habitat": "Shaded moist woodland and garden beds; commonly a garden ornamental/escape.",
       "range": "FLAG — primarily cultivated / a garden escape in the PNW, not a widespread naturalized wild plant; encounters most likely in/near gardens and landscaping.",
       "antidote": "Supportive cardiac care with ECG monitoring and electrolyte correction; digoxin-specific antibody fragments (DigiFab) for severe cardiac-glycoside poisoning. Poison control 1-800-222-1222.",
-      "source": ["https://plants.ces.ncsu.edu/plants/convallaria-majalis/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604113/"]
+      "source": [
+        "https://plants.ces.ncsu.edu/plants/convallaria-majalis/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604113/"
+      ]
+    },
+    {
+      "id": "pacific_yew",
+      "common_name": "Pacific yew",
+      "scientific_name": "Taxus brevifolia",
+      "synonyms": [
+        "western yew",
+        "yew"
+      ],
+      "severity": "deadly",
+      "toxin": "Taxine alkaloids (taxine A and the more cardiotoxic taxine B) in needles, bark, and especially the SEED. The soft red aril flesh is the one non-toxic part.",
+      "why_dangerous": "Taxines block cardiac sodium/calcium channels, causing dysrhythmias, collapse, and death; onset can be rapid with few early symptoms. Honesty flag: Pacific yew has LOWER taxine content than English yew (Taxus baccata, the classic killer), and the fleshy red aril is harmlessly sweet — but the hard seed inside it and all foliage remain dangerous, and fatal human ingestion of T. brevifolia is documented. State 'do not eat the seed or foliage' without over- or under-stating a numeric dose.",
+      "key_id": "Small conifer/shrub with flat, soft, dark-green needles in two rows; reddish shredding bark; NO woody cone. Instead bears a single hard seed cupped in a fleshy, open-ended RED berry-like aril — the classic 'toxic thing that looks like a red berry.'",
+      "confused_with": [
+        "Edible conifer tips (spruce, fir, Douglas-fir, western hemlock tree)",
+        "Any red forest berry"
+      ],
+      "how_to_tell_apart": "Edible conifer tips come from trees that bear woody CONES; yew bears no cone, only a red aril around a single seed, and its needles are notably soft and flat. If a 'berry' is really a single hard seed sitting in a red open cup on a needled evergreen, it is yew — leave it.",
+      "do_not_confuse": "Soft flat needles + red open-cupped 'berry' with one hard seed + NO cone = YEW. Do not harvest tips or the seed.",
+      "habitat": "Understory of moist conifer forest, streambanks; slow-growing, often overlooked.",
+      "range": "West of the Cascades in WA/OR, coastal BC, and N. Idaho.",
+      "antidote": "None specific; cardiac support and intensive care. Seek emergency help immediately for any ingestion of seed or foliage.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Taxus+brevifolia",
+        "https://www.tandfonline.com/doi/full/10.1080/24734306.2023.2220532"
+      ]
+    },
+    {
+      "id": "columbian_monkshood",
+      "common_name": "Columbian monkshood",
+      "scientific_name": "Aconitum columbianum",
+      "synonyms": [
+        "monkshood",
+        "wolfsbane",
+        "aconite"
+      ],
+      "severity": "deadly",
+      "toxin": "Aconitine and related diterpenoid alkaloids throughout the plant; roots, young leaves, and seeds most concentrated.",
+      "why_dangerous": "Aconitine is a fast-acting cardiotoxin and neurotoxin: tingling/numbness, vomiting, weakness, then cardiac arrhythmia and death. Toxin is absorbed even through skin from the sap. A small amount of root has been fatal.",
+      "key_id": "Tall (to 1.5–2 m) erect herb with deeply palmately-lobed leaves and distinctive deep blue-purple (sometimes white/yellow) flowers whose top sepal forms a rounded 'hood/helmet.'",
+      "confused_with": [
+        "Tall larkspur (Delphinium) — also toxic; both blue-flowered tall meadow herbs",
+        "Edible camas at a glance (blue flowers, moist meadows)"
+      ],
+      "how_to_tell_apart": "The hooded/helmet-shaped upper flower is unique to monkshood (larkspur has a backward spur instead; camas has 6 flat star-like tepals and grass-like leaves). No blue-hooded flower is food.",
+      "do_not_confuse": "Deep-blue 'monk's-hood' helmet flower on a tall leafy stalk = MONKSHOOD. Do not touch the sap or eat any part.",
+      "habitat": "Streamsides, seeps, wet meadows, moist coniferous forest; 600–2,900 m.",
+      "range": "Chiefly EAST of the Cascade crest in WA/OR, through ID and the Rockies; local westside.",
+      "antidote": "None specific; supportive/cardiac care. Emergency treatment required.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Aconitum+columbianum",
+        "https://www.pnwflowers.com/flower/aconitum-columbianum"
+      ]
+    },
+    {
+      "id": "pacific_poison_oak",
+      "common_name": "Pacific poison oak",
+      "scientific_name": "Toxicodendron diversilobum",
+      "synonyms": [
+        "poison oak",
+        "western poison oak"
+      ],
+      "severity": "toxic",
+      "toxin": "Urushiol, an oily resin in all parts (leaves, stems, roots) — causes allergic contact dermatitis, not an ingestion poison.",
+      "why_dangerous": "Skin contact causes intense itching, redness, and blistering rash 1–3 days later; urushiol lingers on tools, clothing, and pet fur, and smoke from burning it can severely injure the lungs. Sensitivity often worsens with repeated exposure.",
+      "key_id": "'Leaves of three' — glossy leaflets in groups of three, oak-like lobed edges, reddish in spring/fall; grows as a shrub or climbing vine; small whitish berries.",
+      "confused_with": [
+        "Trailing blackberry (edible) — also a low trailing vine",
+        "Young oak or other three-leaflet plants"
+      ],
+      "how_to_tell_apart": "'Leaves of three, let it be.' Blackberry has thorns/prickles and leaves in fives with toothed edges; poison oak has NO thorns and three lobed, often glossy leaflets. When foraging low vines, check for the three-leaflet pattern before reaching in.",
+      "do_not_confuse": "Thornless woody vine/shrub with glossy leaflets in THREES = POISON OAK. Do not touch — wash skin and tools with soap/water promptly after any contact.",
+      "habitat": "Sunny forest edges, oak woodlands, trailsides, rocky slopes; abundant on foraging paths.",
+      "range": "Common in W. OR and S. WA (esp. Willamette Valley, Columbia Gorge, SW OR); less so far north.",
+      "antidote": "Wash exposed skin with soap and cool water within minutes; topical relief for the rash; medical care for severe/widespread reactions or smoke inhalation.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Toxicodendron+diversilobum",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Toxicodendron+diversilobum"
+      ]
+    },
+    {
+      "id": "spurge_laurel",
+      "common_name": "Spurge laurel (daphne)",
+      "scientific_name": "Daphne laureola",
+      "synonyms": [
+        "daphne",
+        "spurge-laurel"
+      ],
+      "severity": "toxic",
+      "toxin": "Daphnetoxin and mezerein in all parts (leaves, bark, and the black berries); irritant and cytotoxic.",
+      "why_dangerous": "Ingestion causes severe mouth/throat burning, swelling, vomiting, and bloody diarrhea; the black berries are especially hazardous to children and can be life-threatening. Sap causes skin dermatitis. All parts are poisonous.",
+      "key_id": "Evergreen shrub to ~1.5 m with a bare lower stem topped by a whorl of glossy, dark-green, oblong leaves (laurel-like); small yellow-green flowers in late winter; clustered oval BLACK berries.",
+      "confused_with": [
+        "Any dark forest berry",
+        "Ornamental evergreens (it escaped from gardens)"
+      ],
+      "how_to_tell_apart": "No edible PNW plant has this exact form — a rosette of glossy leaves atop a bare stem with clustered black berries. Treat all shiny black berries on an unfamiliar evergreen shrub as suspect. It is an invasive escaped ornamental, so expect it near settled areas.",
+      "do_not_confuse": "Glossy dark leaves whorled at the top of a bare stem + black berries = SPURGE LAUREL. Do not eat; wear gloves to remove.",
+      "habitat": "Shady woodland, forest edges, urban-adjacent forest; an aggressive invader of PNW westside woods (banned for sale in WA since 2021).",
+      "range": "Established west of the Cascades in W. WA/OR and SW BC.",
+      "antidote": "None specific; supportive care. Contact poison control for any ingestion, especially by children.",
+      "source": [
+        "https://www.nwcb.wa.gov/weeds/spurge-laurel",
+        "https://www.portland.gov/bes/invasive-plants/spurge-laurel"
+      ]
+    },
+    {
+      "id": "black_twinberry",
+      "common_name": "Black twinberry",
+      "scientific_name": "Lonicera involucrata",
+      "synonyms": [
+        "twinberry honeysuckle",
+        "bearberry honeysuckle",
+        "bracted honeysuckle"
+      ],
+      "severity": "toxic",
+      "toxin": "Not fully characterized; reports of the berries range from emetic/mildly poisonous to merely bitter/unpalatable.",
+      "why_dangerous": "Honesty flag: sources genuinely conflict — some Indigenous accounts treated the berries as poisonous or as an emetic, others as bitter but harmless, and wildlife eat them freely. Because the human record is mixed and leans 'do not eat,' treat the berries as unsafe rather than a food. Not documented as deadly.",
+      "key_id": "Woody shrub with opposite oval leaves; flowers and fruit borne in PAIRS ('twin'); two shiny black berries sit cupped in a showy pair of maroon-red bracts.",
+      "confused_with": [
+        "Edible dark berries (huckleberry, blueberry, gooseberry)"
+      ],
+      "how_to_tell_apart": "The paired black berries held in flaring maroon-red bracts are unlike any edible PNW berry, which grow singly or in loose clusters without the two-lobed red bract. If a black berry sits in a red 'collar' in a matched pair, it's twinberry — skip it.",
+      "do_not_confuse": "Two shiny black berries side by side in a pair of maroon-red bracts = BLACK TWINBERRY. Regard as inedible.",
+      "habitat": "Moist thickets, streambanks, wetland edges, open forest.",
+      "range": "Widespread across WA/OR/ID and BC.",
+      "antidote": "None needed for the typical bitter mouthful; supportive care for GI upset. Not known to be deadly, but do not eat.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Lonicera+involucrata",
+        "https://pnwplants.wsu.edu/PlantDisplay.aspx?PlantID=454"
+      ]
+    },
+    {
+      "id": "pacific_rhododendron",
+      "common_name": "Pacific rhododendron",
+      "scientific_name": "Rhododendron macrophyllum",
+      "synonyms": [
+        "coast rhododendron",
+        "California rosebay"
+      ],
+      "severity": "toxic",
+      "toxin": "Grayanotoxins in leaves, flowers, and nectar (the source of toxic 'mad honey').",
+      "why_dangerous": "Grayanotoxins cause salivation, vomiting, low blood pressure, slow/irregular heartbeat, weakness, and in serious cases collapse. Even honey and teas made from the flowers can poison. Rarely fatal in humans but genuinely dangerous.",
+      "key_id": "Large evergreen shrub with thick, leathery, dark-green oblong leaves and showy clusters of pink-purple bell/funnel flowers in late spring.",
+      "confused_with": [
+        "Salal and other broadleaf evergreens (leaves)",
+        "Edible flowers, herbal teas"
+      ],
+      "how_to_tell_apart": "No PNW forage uses rhododendron leaves or flowers — do not brew or eat any part. Its big leathery leaves and showy pink trusses are ornamental, not food; don't confuse the leaves with edible salal, which has smaller egg-shaped leaves and dark edible berries.",
+      "do_not_confuse": "Big leathery evergreen leaves + showy pink funnel-flower clusters = RHODODENDRON. Never make tea or eat the flowers/leaves.",
+      "habitat": "Conifer forest understory, forest edges, coastal slopes; also widely planted.",
+      "range": "West of the Cascades in WA/OR and SW BC; the Washington state flower.",
+      "antidote": "None specific; supportive care (fluids, atropine for bradycardia if needed). Contact poison control.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Rhododendron+macrophyllum",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Rhododendron+macrophyllum"
+      ]
+    },
+    {
+      "id": "cascara",
+      "common_name": "Cascara",
+      "scientific_name": "Frangula purshiana",
+      "synonyms": [
+        "cascara buckthorn",
+        "cascara sagrada",
+        "Rhamnus purshiana"
+      ],
+      "severity": "toxic",
+      "toxin": "Anthraquinone glycosides in bark and berries — a powerful stimulant laxative (fresh bark is especially harsh).",
+      "why_dangerous": "Eating the berries or fresh bark causes violent cramping, vomiting, and severe diarrhea; overuse can cause dehydration and electrolyte loss. Not deadly in a casual amount, but the fruit is emphatically not a trail snack.",
+      "key_id": "Small tree/shrub with glossy leaves showing prominent parallel side-veins (10–15 pairs) and finely toothed edges; berries ripen red then blue-black, each with 2–3 seeds.",
+      "confused_with": [
+        "Edible blue/dark berries (huckleberry, elderberry, gooseberry)"
+      ],
+      "how_to_tell_apart": "Cascara's strongly ladder-veined, finely toothed leaves and clustered pea-sized black berries distinguish it; huckleberries are smaller-leaved low shrubs, elderberry has compound leaves and true flat-topped berry clusters. If in doubt, don't eat black berries off an unfamiliar small tree.",
+      "do_not_confuse": "Glossy strongly ladder-veined leaves + red-to-black berries on a small tree = CASCARA. Berries and fresh bark are a harsh purgative — do not eat.",
+      "habitat": "Moist forest, edges, streambanks, second growth.",
+      "range": "West of the Cascades in WA/OR, coastal BC, and N. Idaho.",
+      "antidote": "None specific; rehydrate and replace electrolytes; medical care if severe. Contact poison control.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Frangula+purshiana",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Frangula+purshiana"
+      ]
+    },
+    {
+      "id": "creeping_buttercup",
+      "common_name": "Buttercup",
+      "scientific_name": "Ranunculus repens",
+      "synonyms": [
+        "creeping buttercup",
+        "tall buttercup (Ranunculus acris)"
+      ],
+      "severity": "toxic",
+      "toxin": "Ranunculin, which converts to the blistering irritant protoanemonin when the plant is crushed/chewed. (Drying to hay destroys it.)",
+      "why_dangerous": "Fresh plant causes burning and blistering of the mouth and throat, painful GI irritation, vomiting, and diarrhea; skin contact can blister. Bitterness usually stops people before serious harm, but it is not food.",
+      "key_id": "Low herb with glossy 5-petaled bright-yellow flowers and deeply 3-lobed toothed leaves; creeping buttercup roots at the nodes and often has pale mottling on the leaves.",
+      "confused_with": [
+        "Edible yellow-flowered greens at the rosette stage",
+        "Marsh marigold and other wetland yellow flowers"
+      ],
+      "how_to_tell_apart": "The waxy, shiny yellow petals plus divided toothed leaves mark a buttercup; no PNW forage green has those glossy yellow flowers. Don't graze unknown low rosettes in damp ground — buttercups are among the most common.",
+      "do_not_confuse": "Glossy 5-petaled yellow flower + divided toothed leaves in damp ground = BUTTERCUP. Do not eat any Ranunculus fresh.",
+      "habitat": "Lawns, pastures, ditches, wet meadows, streambanks; often abundant.",
+      "range": "Widespread across WA/OR/ID and BC.",
+      "antidote": "None specific; supportive/GI care; rinse skin/mouth. Contact poison control for significant ingestion.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Ranunculus+repens",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Ranunculus+repens"
+      ]
+    },
+    {
+      "id": "english_holly",
+      "common_name": "English holly",
+      "scientific_name": "Ilex aquifolium",
+      "synonyms": [
+        "holly",
+        "Christmas holly"
+      ],
+      "severity": "toxic",
+      "toxin": "Saponins (ilicin) and other compounds in the bright-red berries.",
+      "why_dangerous": "Berries cause vomiting, diarrhea, and drowsiness; a handful can seriously sicken a small child. Rarely life-threatening for adults but genuinely poisonous, and the cheerful red berries are tempting.",
+      "key_id": "Evergreen shrub/tree with stiff, glossy, spiny-margined dark-green leaves and clusters of bright-red berries; an invasive escaped ornamental in PNW forests.",
+      "confused_with": [
+        "Bright-red edible berries (huckleberry, wild rose hips)"
+      ],
+      "how_to_tell_apart": "Holly's stiff spine-tipped evergreen leaves are unmistakable and unlike any red-berried PNW edible. Rose hips sit on thorny CANES with sepal remnants; huckleberries are on soft-leaved shrubs. Spiny glossy leaves + red berries = ornamental holly, not food.",
+      "do_not_confuse": "Stiff spiny glossy evergreen leaves + red berries = HOLLY. Do not eat the berries.",
+      "habitat": "Forest understory and edges near towns; a widespread invasive in westside woods.",
+      "range": "Naturalized west of the Cascades in WA/OR and SW BC.",
+      "antidote": "None specific; supportive care. Contact poison control for a child who has eaten berries.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Ilex+aquifolium",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Ilex+aquifolium"
+      ]
+    },
+    {
+      "id": "english_ivy",
+      "common_name": "English ivy",
+      "scientific_name": "Hedera helix",
+      "synonyms": [
+        "ivy",
+        "common ivy"
+      ],
+      "severity": "toxic",
+      "toxin": "Triterpenoid saponins (hederagenin/hederacoside) in leaves and the black berries; falcarinol in sap causes dermatitis.",
+      "why_dangerous": "Berries and leaves cause burning throat, vomiting, and diarrhea if eaten; sap can cause an itchy blistering skin rash. Not usually deadly but the dark berry clusters are hazardous, especially to children.",
+      "key_id": "Evergreen climbing/creeping vine blanketing tree trunks and ground; juvenile leaves 3–5 lobed and glossy, mature climbing stems bear un-lobed leaves and umbels of small green flowers ripening to clusters of BLACK berries.",
+      "confused_with": [
+        "Dark edible berries"
+      ],
+      "how_to_tell_apart": "No edible PNW berry grows on an evergreen wall-climbing ivy vine; its black berries sit in rounded umbels on mature stems high on trees. If black berries are on an ivy-leaved climber smothering a trunk, they are ivy — leave them.",
+      "do_not_confuse": "Evergreen climbing vine with glossy lobed leaves + clustered black berries = ENGLISH IVY. Do not eat.",
+      "habitat": "Smothering tree trunks and forest floor near settled areas; a major PNW invasive.",
+      "range": "Naturalized across lowland WA/OR and SW BC.",
+      "antidote": "None specific; supportive care; wash skin after sap contact. Contact poison control for ingestion.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Hedera+helix",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Hedera+helix"
+      ]
+    },
+    {
+      "id": "devils_club",
+      "common_name": "Devil's club",
+      "scientific_name": "Oplopanax horridus",
+      "synonyms": [
+        "devil's walking stick"
+      ],
+      "severity": "toxic",
+      "toxin": "The bright-red berries are considered inedible/mildly toxic; the entire plant is armored with brittle spines that cause painful, easily-infected wounds.",
+      "why_dangerous": "The showy red berry clusters are NOT food (reported inedible to mildly toxic), and the dense spines on stems and leaf undersides break off in skin and readily infect. Revered medicinally by many First Nations, but that is expert, prepared use — not casual foraging.",
+      "key_id": "Sprawling shrub with huge maple-like leaves and thick stems densely covered in yellowish brittle spines; a tall pyramidal cluster of bright-red flattened berries at the top.",
+      "confused_with": [
+        "Red edible berries (huckleberry, highbush cranberry) at a glance"
+      ],
+      "how_to_tell_apart": "Nothing else in the PNW combines giant spiny stems, huge maple-shaped leaves, and a terminal spike of flattened red berries. The vicious spines alone should stop any harvest; the berries are not eaten.",
+      "do_not_confuse": "Giant spine-covered stems + huge maple-like leaves + red berry spike = DEVIL'S CLUB. Don't eat the berries; avoid the spines.",
+      "habitat": "Wet shaded forest, seeps, streambanks, avalanche tracks.",
+      "range": "West of the Cascades in WA/OR, coastal BC, and N. Idaho.",
+      "antidote": "None needed for the berries beyond supportive care; clean and watch spine punctures for infection.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Oplopanax+horridus",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Oplopanax+horridus"
+      ]
+    }
+  ],
+  "not_edible": [
+    {
+      "id": "sword_fern",
+      "common_name": "Western sword fern",
+      "scientific_name": "Polystichum munitum",
+      "synonyms": [
+        "sword fern"
+      ],
+      "note": "The most common PNW forest fern. Not a practical forage food — the rhizomes were only a survival/famine food, peeled and roasted, and are bitter. Not toxic, just not something to eat. Recognize it as ordinary understory greenery.",
+      "habitat": "Shaded conifer forest understory, slopes, streambanks; large evergreen clumps of single-cut leathery fronds.",
+      "range": "Widespread west of the Cascades in WA/OR and coastal BC; also N. Idaho.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Polystichum+munitum",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Polystichum+munitum"
+      ]
+    },
+    {
+      "id": "oceanspray",
+      "common_name": "Oceanspray",
+      "scientific_name": "Holodiscus discolor",
+      "synonyms": [
+        "ironwood",
+        "creambush"
+      ],
+      "note": "A common shrub with drooping cream flower plumes. Not eaten — the hard wood was prized for tools/digging sticks ('ironwood'), and the tiny dry seeds are not a fruit. Not toxic, just not food.",
+      "habitat": "Open woods, forest edges, rocky slopes, roadsides, clearings.",
+      "range": "Widespread across WA/OR/ID and S. BC.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Holodiscus+discolor",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Holodiscus+discolor"
+      ]
+    },
+    {
+      "id": "vine_maple",
+      "common_name": "Vine maple",
+      "scientific_name": "Acer circinatum",
+      "synonyms": [],
+      "note": "A sprawling understory maple with near-circular many-lobed leaves that blaze red in fall. Not a forage food (sap yield is negligible and it isn't harvested for it) and not toxic — a plant to recognize, not eat.",
+      "habitat": "Moist forest understory, streambanks, forest edges.",
+      "range": "West of the Cascades in WA/OR and SW BC.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Acer+circinatum",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Acer+circinatum"
+      ]
+    },
+    {
+      "id": "red_alder",
+      "common_name": "Red alder",
+      "scientific_name": "Alnus rubra",
+      "synonyms": [
+        "alder"
+      ],
+      "note": "The dominant streamside/second-growth hardwood, with smooth pale bark and woody 'cone' catkins. Bark and catkins had medicinal/smoking use, but it is not a foraging food and not toxic. Recognize it as a common tree, not a plant to eat.",
+      "habitat": "Streambanks, wet ground, disturbed sites, roadsides; forms fast even-aged stands.",
+      "range": "West of the Cascades in WA/OR and coastal BC; also N. Idaho.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Alnus+rubra",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Alnus+rubra"
+      ]
+    },
+    {
+      "id": "deer_fern",
+      "common_name": "Deer fern",
+      "scientific_name": "Blechnum spicant",
+      "synonyms": [],
+      "note": "A tidy fern with two frond types — flat sterile fronds in a rosette and taller narrow upright fertile ones. Not a food (not among the traditional fiddlehead ferns) and not toxic. A recognizable non-forage plant.",
+      "habitat": "Moist to wet shaded conifer forest, seeps, streambanks.",
+      "range": "West of the Cascades in WA/OR and coastal BC.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Blechnum+spicant",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Blechnum+spicant"
+      ]
+    },
+    {
+      "id": "beargrass",
+      "common_name": "Beargrass",
+      "scientific_name": "Xerophyllum tenax",
+      "synonyms": [
+        "bear grass",
+        "squaw grass"
+      ],
+      "note": "A lily-relative with a dense clump of tough wiry grass-like basal leaves and a tall showy plume of tiny white flowers. Leaves are prized for basketry, not eaten; it is not a forage food and not a documented toxin. Recognize the striking flower stalk.",
+      "habitat": "Open montane to subalpine forest, meadows, ridgelines; often after fire.",
+      "range": "Mountains of WA/OR/ID and S. BC.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Xerophyllum+tenax",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Xerophyllum+tenax"
+      ]
+    },
+    {
+      "id": "pearly_everlasting",
+      "common_name": "Pearly everlasting",
+      "scientific_name": "Anaphalis margaritacea",
+      "synonyms": [],
+      "note": "A gray-woolly herb topped with clusters of papery white 'everlasting' flower heads (dries well for arrangements). Used medicinally/ornamentally but not as food, and not toxic. A recognizable roadside plant, not a forage green.",
+      "habitat": "Dry open ground, roadsides, clearings, rocky slopes; full sun.",
+      "range": "Widespread across WA/OR/ID and BC.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Anaphalis+margaritacea",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Anaphalis+margaritacea"
+      ]
+    },
+    {
+      "id": "twinflower",
+      "common_name": "Twinflower",
+      "scientific_name": "Linnaea borealis",
+      "synonyms": [],
+      "note": "A dainty trailing evergreen with paired, nodding, pink bell flowers on thread-thin Y-stalks. Charming and common, but not a forage food and not toxic — a plant to enjoy and recognize, not harvest.",
+      "habitat": "Mossy conifer forest floor, shaded banks; forms trailing mats.",
+      "range": "Widespread across WA/OR/ID and BC.",
+      "source": [
+        "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Linnaea+borealis",
+        "https://pfaf.org/user/Plant.aspx?LatinName=Linnaea+borealis"
+      ]
     }
   ]
 }

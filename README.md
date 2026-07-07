@@ -40,7 +40,7 @@ Two everyday plant problems share one root cause — **not knowing what's wrong,
 - **Identifies** it (name + species) and prefills your garden entry.
 - **Diagnoses** health from a photo, streaming back a plain-language explanation, a health score, and a care plan — and remembers the conversation so you can ask follow-ups.
 - **Schedules watering** per plant using species, room, light, and live local weather — not a fixed calendar.
-- **Forages safely** — identifies a plant in the wild with explicit edibility states and toxic-lookalike warnings (never a bare "it's edible"), always paired with a safety reminder.
+- **Forages safely** — identifies a plant in the wild against a research-verified PNW dataset, sorting it into **edible**, **not-edible** (recognized but not food), or **toxic** — with lookalike warnings, never a bare "it's edible", always paired with a safety reminder.
 - **Tracks** every plant and find on-device, with optional secure cloud backup.
 
 > **Why an agent?** Plant care isn't one API call — it's *reasoning over messy visual input, then choosing the right tool*: identify vs. diagnose vs. compute a watering schedule vs. fetch weather. The `plantcare` ADK agent orchestrates those tools and holds context across a diagnosis conversation, which a static classifier can't do.
@@ -105,7 +105,7 @@ flowchart TB
 | 🩺 **Diagnose flow** | Photo → streamed agent diagnosis, health score, care plan; saved as an observation; ask follow-ups in a thread |
 | 💧 **Smart watering schedule** | Per-plant schedule from species + room + light + live weather; Care tab sorts soonest/overdue first |
 | 🌤️ **Live weather card** | Open-Meteo + device location (30-min cache), shown in °C and °F |
-| 🍃 **Forage Finds** | Identify plants in the wild, persist them, browse a species library |
+| 🍃 **Forage Finds** | Identify plants in the wild against a 100+-entry verified PNW dataset (edible / not-edible / toxic), persist them, browse a species library |
 | 📖 **Garden journal** | Per-plant history, growth timeline, tappable note cards |
 | ☁️ **Secure cloud backup** | Firebase-auth-gated manual backup/restore of garden metadata to Firestore (per-user isolation) |
 
