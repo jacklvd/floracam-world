@@ -74,7 +74,7 @@ export default function AddManual() {
       contentContainerStyle={{
         paddingTop: insets.top + 8,
         paddingHorizontal: 16,
-        paddingBottom: insets.bottom + 24,
+        paddingBottom: insets.bottom + 96, // clear the floating tab bar
         gap: 18,
       }}
     >
